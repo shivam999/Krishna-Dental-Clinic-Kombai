@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book an Appointment — Krishna Dental Clinic (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f3b32f7a092116d6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5300B7',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#6D28D9',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#A400B7',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFD6FB',
+        'on-secondary-container': '#580063',
+        'tertiary': '#6B3000',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#1B6E3D',
+        'on-success': '#FFFFFF',
+        'background': '#FBF8FF',
+        'on-background': '#1B1B22',
+        'surface': '#FBF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F2FC',
+        'surface-container': '#EFECF6',
+        'surface-container-high': '#E9E7F1',
+        'on-surface': '#1B1B22',
+        'surface-variant': '#E9DFF4',
+        'on-surface-variant': '#4A4455',
+        'outline': '#7B7486',
+        'outline-variant': '#CCC3D7',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Utility Announcement Bar -->
+    <div class="bg-primary text-on-primary py-1.5 px-gutter-sm text-center">
+      <p class="font-label text-label-md" data-design-text-token="label-md">
+        Chilakaluripet · Mon–Sat 9 AM–8 PM · Sun 10:30 AM–3 PM
+      </p>
+    </div>
+
+    <!-- Mobile Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <a href="#main-nav" aria-label="Menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </a>
+          <a href="../clinic-homepage-mobile/ClinicHomepageMobile.html" class="flex items-center gap-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMrSv5UWauhlR66vFdIuw6hRO78ZFS0AdsTbBcHXAY1gPbbj-rmtxMdnu5GlPagM0oly-y3gSCIXKkoxGiaBJfMZ314UuuwkYsGDB9tZHJNpXpKKQvs5gEUZBIdSk5u2B0RpZUwe-Pi3gPm_VBUFqWG2RhyLNgt7cdtRXB9srlB-U7aV3zfcFCCfadrmFmOYwoWg2Ayy3FC831PoVy6c0IhpsoEK1ymllSo9TkzHGBnfOTt_dP8Rvpo_-i3WiqVTE" alt="Krishna Dental Care logo" class="w-9 h-9 rounded-full object-cover shrink-0" data-stitch-original-src="b05b2053517473b4===../../images/krishna_dental_emblem.png">
+            <span class="font-headline text-title-md text-primary whitespace-nowrap" data-design-text-token="title-md">Krishna Dental</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs">
+          <a href="tel:+919948604141" aria-label="Call 099486 04141" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-lowest text-primary hover:border-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          </a>
+          <a href="AppointmentBookingMobile.html" aria-label="Book appointment" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Clean Sub-Navigation -->
+      <nav id="main-nav" aria-label="Primary navigation" class="bg-surface-container-low border-t border-outline-variant">
+        <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <a href="../clinic-homepage-mobile/ClinicHomepageMobile.html" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-md">Home</a>
+          <a href="../treatments-pricing-mobile/TreatmentsPricingMobile.html" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-md">Treatments &amp; Fees</a>
+          <a href="AppointmentBookingMobile.html" aria-current="page" class="font-label text-label-md text-primary border-b-2 border-primary pb-0.5 whitespace-nowrap" data-design-text-token="label-md">Book Visit</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- Violet Hero Header -->
+      <section class="bg-primary-container text-on-primary-container py-gutter-lg px-gutter-md">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-primary-container tracking-wider uppercase" data-design-text-token="label-md">
+              Dr. Sarvan Kumar Vemula, BDS · Chilakaluripet
+            </span>
+            <h1 class="font-display text-display-lg-mobile text-on-primary-container text-balance" data-design-text-token="display-lg">
+              Schedule your visit
+            </h1>
+            <p class="font-body text-body-md text-on-primary-container text-pretty" data-design-text-token="body-md">
+              Pick a morning or evening time slot below. No advance payment required—pay at the clinic after your consultation.
+            </p>
+          </div>
+          <div class="border border-on-primary/40 bg-primary rounded-lg px-gutter-md py-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">CONSULTATION FEE</span>
+            <span class="font-display text-headline-md text-on-primary tabular-nums" data-design-text-token="headline-md">₹300</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Booking Form -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md">
+          <form id="booking-form" class="flex flex-col gap-gutter-md">
+            <!-- Step 1: Patient Details -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Patient full name</span>
+              <input id="patient-name" type="text" required placeholder="e.g. Lakshmi Narayana" aria-describedby="patient-name-hint" class="w-full rounded border border-outline bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+              <span id="patient-name-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Name for the clinic register</span>
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Mobile number</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">call</span>
+                <input id="patient-phone" type="tel" required placeholder="+91 98480 12345" inputmode="tel" aria-describedby="patient-phone-hint" class="w-full rounded border border-outline bg-surface-container-lowest pl-10 pr-gutter-md py-2.5 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <span id="patient-phone-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">We confirm your slot via call or SMS</span>
+            </label>
+
+            <!-- Step 2: Reason for Visit & Date -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Reason for visit</span>
+              <select id="visit-reason" class="w-full rounded border border-outline bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="General Checkup &amp; Cleaning (₹500)">General Checkup &amp; Cleaning (₹500)</option>
+                <option value="Toothache / Root Canal Consultation (₹300)">Toothache / Root Canal Consultation (₹300)</option>
+                <option value="Crowns, Bridges, or Dentures">Crowns, Bridges, or Dentures</option>
+                <option value="Tooth Extraction / Wisdom Tooth">Tooth Extraction / Wisdom Tooth</option>
+                <option value="Dental Implants Consultation">Dental Implants Consultation</option>
+                <option value="Braces &amp; Aligners">Braces &amp; Aligners</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Preferred date</span>
+              <input id="visit-date" type="date" required value="2026-12-07" class="w-full rounded border border-outline bg-surface-container-lowest px-gutter-md py-2.5 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <!-- Step 3: Preferred Time Slot -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Preferred session &amp; time slot</span>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <!-- COMPONENT: card-interactive-selected -->
+                <button type="button" data-slot="10:00 AM (Morning)" data-component-id="card-interactive-selected" data-component-type="card" data-component-variant="selected" class="slot-card text-left bg-surface-variant border border-primary rounded-lg p-gutter-sm flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change">
+                  <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">10:00 AM</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Morning</span>
+                </button>
+
+                <button type="button" data-slot="11:15 AM (Morning)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="slot-card text-left bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-xs hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">11:15 AM</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Morning</span>
+                </button>
+
+                <button type="button" data-slot="12:30 PM (Morning)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="slot-card text-left bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-xs hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">12:30 PM</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Morning</span>
+                </button>
+
+                <button type="button" data-slot="5:00 PM (Evening)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="slot-card text-left bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-xs hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">5:00 PM</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Evening</span>
+                </button>
+
+                <button type="button" data-slot="6:15 PM (Evening)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="slot-card text-left bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-xs hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">6:15 PM</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Evening</span>
+                </button>
+
+                <button type="button" data-slot="7:30 PM (Evening)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="slot-card text-left bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-xs hover:border-primary cursor-pointer transition-colors duration-state-change">
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">7:30 PM</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Evening</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Symptoms or notes (optional)</span>
+              <textarea id="visit-notes" rows="3" placeholder="Share any tooth pain, sensitivity, or preferred language (Telugu / English / Hindi)" class="w-full rounded border border-outline bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+            </label>
+
+            <!-- Submit -->
+            <div class="pt-gutter-xs flex flex-col gap-gutter-sm">
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Confirm appointment request</span>
+              </button>
+              <span class="font-body text-body-sm text-on-surface-variant text-center" data-design-text-token="body-sm">
+                Walk-ins are also welcome during clinic hours.
+              </span>
+            </div>
+          </form>
+
+          <!-- Confirmation Banner (hidden until submit) -->
+          <div id="booking-confirmation" class="hidden mt-gutter-md bg-surface-variant border border-primary rounded-lg p-gutter-md flex items-start gap-gutter-sm" role="status">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Appointment request received</h2>
+              <p id="confirmation-summary" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Clinic Summary Sidebar -->
+        <aside class="flex flex-col gap-gutter-md">
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md pb-gutter-md border-b border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLT0lVtFYhYInObOij0I2zQmmyYTY5_HCZ3eaHujlHtSphx2_ZI3-mV17_XvemziZq_kJ9ASBvqLhyRzL09cZw-8-g23z1FHD6XnRLt6PTpFkEUEbIKO4nqg673p0D4tcrmmTf9KQN_MQTpxzqoZTaGICH1zajW9Yk7RmiUM1CUV-C_lTCRW4GP94RX8pQmLlOfaEp1mvpIbYU2CaZOp6R6EZ5T44-BQ0DzVMWJJoxQHXGaguYsnF3BbD8j1f2CY_o" alt="Dr. Sarvan Kumar Vemula, BDS" class="w-14 h-14 rounded-full object-cover border border-outline-variant" data-stitch-original-src="69be7ad6e3205d13===../../images/doctor_sarvan_portrait.jpg">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dr. Sarvan Kumar Vemula</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">BDS · Lead Dental Surgeon</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary mt-0.5 shrink-0" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Opposite Sri Venkateswara Arya Vysya Kalyana Mandapam, Chilakaluripet, Andhra Pradesh 522616
+                </span>
+              </div>
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary mt-0.5 shrink-0" aria-hidden="true">schedule</span>
+                <div class="flex flex-col font-mono text-body-sm text-on-surface-variant tabular-nums">
+                  <span data-design-text-token="body-sm">Mon – Sat: 9:00 AM – 8:00 PM</span>
+                  <span data-design-text-token="body-sm">Sun: 10:30 AM – 3:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-secondary-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary" aria-hidden="true">emergency</span>
+              <h2 class="font-title text-title-md text-on-secondary-container" data-design-text-token="title-md">Severe toothache or swelling?</h2>
+            </div>
+            <p class="font-body text-body-sm text-on-secondary-container" data-design-text-token="body-sm">
+              Call the clinic desk directly for same-day urgent pain relief during clinic hours.
+            </p>
+            <a href="tel:+919948604141" class="inline-flex items-center gap-gutter-xs font-mono text-mono-md text-on-secondary-container underline tabular-nums" data-design-text-token="mono-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+              <span>099486 04141</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface-container-low border-t border-outline-variant">
+      <div class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrADqdyYvkwI_opq9uUI6vDScGNrrLZG9KP6ERJ_GPRfZtPChNI-eJ6zZ5BsO4In45GCREtnsl4x-gd3LDgUsRdD28NR3csfptI7N2FYVAJawMqygGOn9mIGk3mXKtrixMu62MkvKDV01_0FasVVdnqzLOmlGeRxRt6C966Ns2ehQ3yomqIX5JW5H9NnHYK0ZaC6nF_nCE-l1jvaCeVdXbp7jDoaOxc96WnDG7Y7qKbvQF8le8QFiFEvFupd" alt="Krishna Dental Care by Dr. Sarvan Kumar Vemula, B.D.S. Orthodontist and Dental Surgeon" class="w-48 rounded-lg border border-outline-variant object-cover mb-gutter-xs" data-stitch-original-src="7ae6d8957f701d98===../../uploads/gemini_generated_image_bitzcvbitzcvbitz-3b8429.png">
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Krishna Dental Clinic</span>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Opposite Sri Venkateswara Arya Vysya Kalyana Mandapam, Chilakaluripet, Andhra Pradesh 522616
+          </p>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dr. Sarvan Kumar Vemula, BDS</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Clinic Hours</span>
+          <span class="font-mono text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Mon – Sat: 9:00 AM – 8:00 PM</span>
+          <span class="font-mono text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Sun: 10:30 AM – 3:00 PM</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Quick Links</span>
+          <a href="../clinic-homepage-mobile/ClinicHomepageMobile.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Home</a>
+          <a href="../treatments-pricing-mobile/TreatmentsPricingMobile.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Treatments &amp; Fees</a>
+          <a href="AppointmentBookingMobile.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Book an Appointment</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      let selectedSlot = '10:00 AM (Morning)';
+      const slotCards = document.querySelectorAll('.slot-card');
+      slotCards.forEach(card => {
+        card.addEventListener('click', () => {
+          selectedSlot = card.getAttribute('data-slot');
+          slotCards.forEach(c => {
+            const active = c === card;
+            c.className = active
+              ? 'slot-card text-left bg-surface-variant border border-primary rounded-lg p-gutter-sm flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change'
+              : 'slot-card text-left bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-xs hover:border-primary cursor-pointer transition-colors duration-state-change';
+          });
+        });
+      });
+
+      const form = document.getElementById('booking-form');
+      const confirmation = document.getElementById('booking-confirmation');
+      const summary = document.getElementById('confirmation-summary');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('patient-name').value.trim() || 'Patient';
+        const date = document.getElementById('visit-date').value;
+        const reason = document.getElementById('visit-reason').value;
+        summary.textContent = `${name}, your request for ${reason} on ${date} at ${selectedSlot} has been noted. Our Chilakaluripet desk will confirm shortly.`;
+        confirmation.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

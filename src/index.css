@@ -1,0 +1,375 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #087E83;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #075E63;
+  --color-on-primary-container: #FFFFFF;
+  --color-secondary: #C47743;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #F8E8D9;
+  --color-on-secondary-container: #633719;
+  --color-tertiary: #6B3000;
+  --color-on-tertiary: #FFFFFF;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+  --color-success: #1B6E3D;
+  --color-on-success: #FFFFFF;
+  --color-background: #F7F8F5;
+  --color-on-background: #1B1B22;
+  --color-surface: #F7F8F5;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #EFF3F0;
+  --color-surface-container: #E8EFEB;
+  --color-surface-container-high: #DDE8E2;
+  --color-on-surface: #1B1B22;
+  --color-surface-variant: #DCECE7;
+  --color-on-surface-variant: #4A4455;
+  --color-outline: #7B7486;
+  --color-outline-variant: #C8D7D1;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Ubuntu", "Cantarell", "Helvetica Neue", Arial, sans-serif;
+  --font-headline: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Ubuntu", "Cantarell", "Helvetica Neue", Arial, sans-serif;
+  --font-title: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Ubuntu", "Cantarell", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Ubuntu", "Cantarell", "Helvetica Neue", Arial, sans-serif;
+  --font-label: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Ubuntu", "Cantarell", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 32px;
+
+  --radius-sm: 2px;
+  --radius-DEFAULT: 10px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  --text-display-lg: 3rem;
+  --text-display-lg--line-height: 3.375rem;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 600;
+
+  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile--line-height: 2.375rem;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 600;
+
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.625rem;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 1.75rem;
+  --text-headline-lg-mobile--line-height: 2.125rem;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 1.875rem;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.75rem;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-md: 0.875rem;
+  --text-mono-md--line-height: 1.25rem;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 500;
+
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 220ms;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+    scrollbar-color: var(--color-outline-variant) transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background: var(--color-background);
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Prevent iOS Safari automatic zoom when focusing form fields on smartphones */
+  @media (max-width: 639px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid #C47743;
+    outline-offset: 3px;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: #B8DEDA;
+    color: #12383A;
+  }
+}
+
+
+@layer utilities {
+  .page-transition {
+    animation: page-enter 260ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    will-change: opacity, transform;
+  }
+
+  .mobile-drawer {
+    animation: drawer-enter 180ms ease-out both;
+    transform-origin: top;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-160%);
+    border-radius: 9999px;
+    background: var(--color-primary);
+    color: white;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  #main-nav [aria-current="page"] {
+    text-decoration: none;
+  }
+
+  #main-nav > div > div:first-child {
+    scroll-behavior: smooth;
+    scroll-padding-inline: 1rem;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drawer-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .mobile-drawer {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@layer components {
+  .bg-primary-container {
+    background-image: radial-gradient(circle at 85% 15%, rgb(255 255 255 / 12%), transparent 34%);
+  }
+  article,
+  aside,
+  section {
+    scroll-margin-top: 7rem;
+  }
+  .bg-surface-container-lowest {
+    box-shadow: 0 8px 28px rgb(19 55 48 / 5%);
+  }
+  button,
+  a {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+  }
+  button:not(:disabled):not([role="option"]):active {
+    transform: translateY(1px);
+  }
+}
+
+
+/* Cupertino-inspired controls: soft surfaces, generous touch targets and restrained motion. */
+@layer components {
+  .ios-select {
+    min-height: 48px;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 16px;
+    padding-right: 2.8rem;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23087E83' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    box-shadow: 0 1px 2px rgb(15 35 32 / 5%), inset 0 1px 0 rgb(255 255 255 / 90%);
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+  .ios-select:focus-visible {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 4px rgb(8 126 131 / 13%), 0 2px 8px rgb(8 126 131 / 8%);
+  }
+  .ios-select-compact {
+    min-height: 36px;
+    border-radius: 999px;
+    padding-left: 0.65rem;
+    padding-right: 2rem;
+    background-position: right 0.55rem center;
+    box-shadow: none;
+  }
+  .ios-picker-trigger {
+    min-height: 48px;
+    border-radius: 16px;
+    background-image: linear-gradient(180deg, #fff 0%, #fbfdfc 100%);
+    box-shadow: 0 1px 2px rgb(15 35 32 / 5%), inset 0 1px 0 #fff;
+  }
+  .ios-picker-menu {
+    border-radius: 18px;
+    padding: 6px;
+    backdrop-filter: saturate(1.35) blur(18px);
+    -webkit-backdrop-filter: saturate(1.35) blur(18px);
+  }
+  .ios-picker-option {
+    min-height: 44px;
+    border-radius: 12px;
+  }
+  button:not(:disabled) {
+    -webkit-tap-highlight-color: transparent;
+    transition-timing-function: cubic-bezier(.2,.8,.2,1);
+  }
+  button:not(:disabled):active:not([role="option"]) {
+    transform: scale(.975);
+  }
+  button:focus-visible, a:focus-visible {
+    outline: 3px solid rgb(196 119 67 / 65%);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ios-select, .ios-picker-trigger, .ios-picker-option { transition: none !important; }
+  }
+}
+
+@layer components {
+  /* Consistent iOS-like tactile feedback for the existing button system. */
+  button[class*="bg-primary"]:not(:disabled) {
+    box-shadow: 0 3px 9px rgb(8 126 131 / 16%), inset 0 1px 0 rgb(255 255 255 / 18%);
+  }
+  button[class*="bg-primary"]:not(:disabled):hover {
+    box-shadow: 0 5px 14px rgb(8 126 131 / 22%), inset 0 1px 0 rgb(255 255 255 / 20%);
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  .ios-picker-option[aria-selected="true"] {
+    background: #e4f2ef;
+    color: #075e63;
+  }
+  @media (max-width: 639px) {
+    .ios-picker-menu {
+      position: fixed;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 80;
+      max-height: min(68dvh, 34rem);
+      border-radius: 22px;
+      padding: 0.5rem;
+      box-shadow: 0 24px 70px rgb(9 30 28 / 28%), 0 4px 14px rgb(9 30 28 / 10%);
+    }
+  }
+}

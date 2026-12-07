@@ -1,0 +1,103 @@
+import { CLINIC_INFO, type PageRoute } from '../data/clinic';
+import { DoctorEmblem } from './DoctorEmblem';
+
+interface FooterProps {
+  onNavigate: (page: PageRoute) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
+  return (
+    <footer className="bg-surface-container-low border-t border-outline-variant">
+      <div className="max-w-6xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-page-margin pt-gutter-lg md:pt-gutter-xl pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:pb-[calc(2rem+env(safe-area-inset-bottom))] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-gutter-lg md:gap-gutter-xl">
+        <div className="flex flex-col gap-gutter-xs sm:gap-gutter-sm sm:col-span-2 md:col-span-1">
+          {/* Clinic Signboard Card with Official Teal-Matched Hospital Emblem */}
+          <div
+            role="img"
+            aria-label="Krishna Dental Clinic by Dr. Saravan Kumar Vemula, B.D.S., Lead General Dentist and Bio Clear Specialist"
+            className="w-full max-w-[360px] rounded-xl border border-outline-variant bg-surface-container-lowest overflow-hidden mb-gutter-xs"
+          >
+            <div className="h-1.5 w-full bg-gradient-to-r from-primary-container via-primary to-primary-container" />
+            <div className="p-3.5 flex items-center gap-3">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-primary-container border border-primary/20 flex items-center justify-center p-2 shrink-0 overflow-hidden shadow-xs">
+                <DoctorEmblem variant="dark" className="w-full h-full" />
+              </div>
+              <div className="min-w-0 flex flex-col gap-0.5">
+                <span className="font-display text-[15px] leading-tight font-extrabold tracking-wide text-primary uppercase">
+                  {CLINIC_INFO.clinicName}
+                </span>
+                <div className="h-px w-full bg-outline-variant/80 my-0.5" />
+                <span className="font-headline text-[13px] leading-snug font-bold text-on-surface">
+                  Dr. Saravan Kumar Vemula, B.D.S.
+                </span>
+                <span className="font-body text-[11px] leading-snug text-on-surface-variant">
+                  Lead General Dentist and Bio Clear Specialist
+                </span>
+                <span className="font-mono text-[11px] font-medium text-primary tabular-nums pt-0.5">
+                  {CLINIC_INFO.locationShort} · {CLINIC_INFO.phoneDisplay}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <span className="font-headline text-title-lg text-on-surface">
+            {CLINIC_INFO.clinicName}
+          </span>
+          <p className="font-body text-body-sm text-on-surface-variant">{CLINIC_INFO.address}</p>
+          <span className="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface-variant">
+            <DoctorEmblem variant="light" className="w-5 h-5 shrink-0" />
+            <span>{CLINIC_INFO.doctorFull}</span>
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-gutter-xs">
+          <span className="font-title text-title-md text-on-surface">Clinic Hours</span>
+          <span className="font-mono text-body-sm text-on-surface-variant tabular-nums">
+            Mon – Sat: {CLINIC_INFO.hoursWeekday}
+          </span>
+          <span className="font-mono text-body-sm text-on-surface-variant tabular-nums">
+            Sun: {CLINIC_INFO.hoursSunday}
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-0.5 items-start">
+          <span className="font-title text-title-md text-on-surface mb-1">Quick Links</span>
+          <button
+            type="button"
+            onClick={() => onNavigate('home')}
+            className="py-1 font-body text-body-sm text-on-surface-variant hover:text-primary cursor-pointer"
+          >
+            Home
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('treatments')}
+            className="py-1 font-body text-body-sm text-on-surface-variant hover:text-primary cursor-pointer"
+          >
+            Treatments &amp; Services
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('awards')}
+            className="py-1 font-body text-body-sm text-on-surface-variant hover:text-primary cursor-pointer"
+          >
+            Awards &amp; Certifications
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('shoutout')}
+            className="py-1 font-body text-body-sm text-on-surface-variant hover:text-primary cursor-pointer"
+          >
+            Patient ShoutOuts
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('booking')}
+            className="py-1 font-body text-body-sm text-on-surface-variant hover:text-primary cursor-pointer"
+          >
+            Book an Appointment
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
+}

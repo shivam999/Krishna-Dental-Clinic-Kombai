@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="Krishna Dental Clinic by Dr. Saravan Kumar Vemula, B.D.S., Lead General Dentist and Bio Clear Specialist">
+  <defs>
+    <linearGradient id="kdc-emblem-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#087E83" />
+      <stop offset="100%" stop-color="#075E63" />
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp White Card Surface -->
+  <rect x="0" y="0" width="640" height="240" fill="#FFFFFF" />
+  <rect x="0" y="0" width="640" height="8" fill="#075E63" />
+
+  <!-- Left Brand Emblem -->
+  <circle cx="90" cy="124" r="58" fill="url(#kdc-emblem-grad)" />
+  <circle cx="90" cy="124" r="51" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
+
+  <!-- Symmetrical Modern Tooth Mark -->
+  <path
+    d="M75 94 C64 94 58 103 59 115 C60 125 65 133 67 143 C69 152 72 158 77 158 C82 158 84 150 86 142 C87.5 136 92.5 136 94 142 C96 150 98 158 103 158 C108 158 111 152 113 143 C115 133 120 125 121 115 C122 103 116 94 105 94 C98 94 94 98 90 98 C86 98 82 94 75 94 Z"
+    fill="#FFFFFF"
+  />
+  <!-- Subtle Smile / Enamel Highlight -->
+  <path
+    d="M72 108 C76 103 82 103 86 105"
+    fill="none"
+      stroke="#087E83"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-opacity="0.45"
+  />
+
+  <!-- Clinic Identity & Credentials Typography -->
+  <text
+    x="174"
+    y="86"
+    fill="#075E63"
+    font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
+    font-size="29.5"
+    font-weight="800"
+    letter-spacing="0.4"
+  >
+    KRISHNA DENTAL CLINIC
+  </text>
+
+  <line x1="174" y1="104" x2="604" y2="104" stroke="#DCECE7" stroke-width="2" />
+
+  <text
+    x="174"
+    y="134"
+    fill="#1B1B22"
+    font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
+    font-size="22"
+    font-weight="700"
+  >
+    Dr. Saravan Kumar Vemula, B.D.S.
+  </text>
+
+  <text
+    x="174"
+    y="163"
+    fill="#4A4455"
+    font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
+    font-size="16.5"
+    font-weight="500"
+  >
+    Lead General Dentist and Bio Clear Specialist
+  </text>
+
+  <text
+    x="174"
+    y="194"
+    fill="#087E83"
+    font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
+    font-size="15.5"
+    font-weight="600"
+  >
+    Chilakaluripet, AP · 099486 04141
+  </text>
+</svg>
