@@ -542,8 +542,10 @@
 
   /* Hero translucent cards (for doctor panel / treatment cards inside dark/teal bands) */
   .hero-surface-card {
-    background-color: rgba(7, 7, 7, 0.72);
-    border: 1px solid #161616;
+    background-color: rgba(7, 7, 7, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
   :root[data-theme="light"] .hero-surface-card {

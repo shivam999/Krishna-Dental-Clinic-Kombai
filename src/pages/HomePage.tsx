@@ -118,26 +118,34 @@ export function HomePage({ onNavigate, savedBookings, onSubmitBooking }: HomePag
         </div>
       </section>
 
-      {/* Hero Banner with Seamless Full-Height Doctor Portrait */}
+      {/* Hero Banner with 3-Column Composition & Full-Height Doctor Portrait */}
       <div className="px-2 sm:px-4 md:px-6 pt-4 md:pt-6 bg-surface">
         <section className="max-w-7xl mx-auto rounded-[24px] md:rounded-[32px] surface-hero rim-hero text-hero-text relative overflow-hidden pt-gutter-lg lg:py-0">
-          <div className="px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-center lg:min-h-[430px] xl:min-h-[460px]">
-            {/* Left: Editorial Headline + Pill CTAs */}
-            <div className="lg:col-span-5 flex flex-col gap-gutter-lg lg:py-8 z-10">
-              <div className="flex flex-col gap-3">
-                <h1 className="font-display text-[28px] leading-[1.16] sm:text-[34px] md:text-[38px] tracking-[-0.025em] font-light text-hero-text text-balance">
-                  General, restorative and specialist dentistry in Chilakaluripet.
-                </h1>
-                <p className="font-body text-body-md text-hero-body text-pretty max-w-md">
-                  No advance payment. Pay at the clinic after your consultation.
+          <div className="px-gutter-md sm:px-gutter-lg md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center lg:min-h-[530px] xl:min-h-[560px]">
+            {/* Left: Location Badge, Editorial Headline, Attribution, CTAs, Hours & Socials */}
+            <div className="order-1 lg:col-span-4 flex flex-col gap-5 lg:py-10 z-10">
+              <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full hero-badge font-label text-label-sm uppercase tracking-[0.12em]">
+                <span className="w-1.5 h-1.5 rounded-full bg-hero-accent shrink-0" aria-hidden="true" />
+                <span>{CLINIC_INFO.locationShort}</span>
+              </div>
+
+              <h1 className="font-display text-[32px] leading-[1.14] sm:text-[38px] lg:text-[34px] xl:text-[42px] tracking-[-0.025em] font-light text-hero-text text-balance">
+                Pain-free care and lasting results —your smile upgrade starts here.
+              </h1>
+
+              <div className="flex items-center gap-2.5">
+                <DoctorEmblem variant="dark" className="w-7 h-7 shrink-0" />
+                <p className="font-body text-body-md text-hero-body">
+                  Led by{' '}
+                  <strong className="font-semibold text-hero-text">{CLINIC_INFO.doctorFull}</strong>
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-gutter-sm sm:gap-3">
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-gutter-sm sm:gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => setQuickBookOpen(true)}
-                  className="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-5 sm:px-6 py-3 rounded-full hero-cta-primary transition-colors duration-state-change cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-6 py-3 rounded-full hero-cta-primary transition-colors duration-state-change cursor-pointer whitespace-nowrap"
                 >
                   <span className="font-label text-label-lg font-semibold">Book online</span>
                 </button>
@@ -145,24 +153,29 @@ export function HomePage({ onNavigate, savedBookings, onSubmitBooking }: HomePag
                   href={isMobilePhone ? CLINIC_INFO.phoneHref : CLINIC_INFO.whatsappHref}
                   target={isMobilePhone ? undefined : '_blank'}
                   rel={isMobilePhone ? undefined : 'noopener noreferrer'}
-                  className="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-5 sm:px-6 py-3 rounded-full hero-cta-secondary transition-colors duration-state-change whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-6 py-3 rounded-full hero-cta-secondary transition-colors duration-state-change whitespace-nowrap"
                 >
                   <Phone className="w-4 h-4 text-hero-accent shrink-0" aria-hidden="true" />
                   <span className="font-label text-label-lg">Call to book</span>
                 </a>
               </div>
 
-              <span className="hidden sm:flex flex-wrap items-center gap-x-gutter-md gap-y-1 font-mono text-label-md text-hero-muted tabular-nums">
-                <span className="whitespace-nowrap">Open Mon–Sat: {CLINIC_INFO.hoursWeekday}</span>
+              <p className="font-mono text-label-md text-hero-body/90 leading-relaxed tabular-nums">
+                <span className="whitespace-nowrap">
+                  Open Mon–Sat: {CLINIC_INFO.hoursWeekday}
+                </span>
+                <span className="mx-1.5 opacity-60" aria-hidden="true">
+                  ·
+                </span>
                 <span className="whitespace-nowrap">Sun: {CLINIC_INFO.hoursSunday}</span>
-              </span>
+              </p>
 
               <SocialLinks variant="dark" />
             </div>
 
             {/* Center: Full-Height Seamless Hero Portrait with Moving Rim Light Tracing Coat to Head */}
-            <div className="lg:col-span-7 self-end flex justify-center items-end relative">
-              <div className="relative w-full max-w-[380px] sm:max-w-[420px] lg:max-w-[560px] flex items-end justify-center [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_16%,black_84%,transparent_100%)] [mask-image:linear-gradient(to_right,transparent_0%,black_16%,black_84%,transparent_100%)]">
+            <div className="order-3 lg:order-2 lg:col-span-4 self-end flex justify-center items-end relative">
+              <div className="relative w-full max-w-[380px] sm:max-w-[430px] lg:max-w-none lg:w-[calc(100%+4.5rem)] lg:-mx-9 xl:w-[calc(100%+5.5rem)] xl:-mx-11 flex items-end justify-center [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_16%,black_84%,transparent_100%)] [mask-image:linear-gradient(to_right,transparent_0%,black_16%,black_84%,transparent_100%)]">
                 <ClinicImage
                   src={CLINIC_IMAGES.doctorHeroTeal}
                   alt={`${CLINIC_INFO.doctorFull} at ${CLINIC_INFO.clinicName}`}
@@ -171,7 +184,7 @@ export function HomePage({ onNavigate, savedBookings, onSubmitBooking }: HomePag
                   loading="eager"
                   fetchPriority="high"
                   fallbackLabel={CLINIC_INFO.doctorFull}
-                  className="w-full h-[340px] sm:h-[400px] lg:h-[430px] xl:h-[460px] object-cover object-top block [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_100%)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_100%)]"
+                  className="w-full h-[380px] sm:h-[440px] lg:h-[520px] xl:h-[560px] object-cover object-top block [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_100%)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_100%)]"
                 />
                 <svg
                   aria-hidden="true"
@@ -291,43 +304,58 @@ export function HomePage({ onNavigate, savedBookings, onSubmitBooking }: HomePag
               </div>
             </div>
 
-          </div>
+            {/* Right: Meet Your Dentist Profile Card */}
+            <aside
+              aria-label="Meet your dentist"
+              className="order-2 lg:order-3 lg:col-span-4 lg:my-8 z-10 rounded-2xl hero-surface-card p-5 sm:p-6 flex flex-col gap-4"
+            >
+              <p className="font-label text-label-sm uppercase tracking-[0.14em] text-hero-accent">
+                Meet Your Dentist
+              </p>
 
-          {/* Dentist identity stated once, directly under the portrait */}
-          <div className="border-t border-white/15 px-gutter-md md:px-page-margin py-gutter-md md:py-5 grid grid-cols-1 md:grid-cols-12 gap-gutter-md md:gap-gutter-lg items-start">
-            <div className="md:col-span-4 flex items-start gap-gutter-sm">
-              <DoctorEmblem variant="dark" className="w-9 h-9 shrink-0 mt-0.5" />
-              <div className="flex flex-col gap-0.5 min-w-0">
-                <h2 className="font-display text-title-lg font-medium text-hero-text leading-snug">
-                  {CLINIC_INFO.doctorFull}
-                </h2>
-                <p className="font-body text-body-sm text-hero-muted">{CLINIC_INFO.doctorRole}</p>
+              <div className="flex items-start gap-3">
+                <DoctorEmblem variant="dark" className="w-10 h-10 shrink-0 mt-0.5" />
+                <div className="flex flex-col gap-1 min-w-0">
+                  <h2 className="font-display text-title-lg sm:text-[21px] font-semibold text-hero-text leading-snug">
+                    {CLINIC_INFO.doctorFull}
+                  </h2>
+                  <p className="font-body text-body-sm font-medium text-hero-accent leading-snug">
+                    Lead General Dentist and Bio Clear Specialist — {CLINIC_INFO.clinicName}
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <p className="md:col-span-5 font-body text-body-sm text-hero-body leading-relaxed">
-              Over a decade of experience in treating dental conditions and performing dental
-              procedures, caring for approximately 22,000 patients (OP&apos;s) to date.
-              <span className="block mt-1 text-hero-muted">{CLINIC_INFO.dentalEducation}</span>
-            </p>
+              <p className="font-body text-body-sm sm:text-[15px] text-hero-body leading-relaxed">
+                Over a decade of experience in treating dental conditions and performing dental
+                procedures, caring for approximately 22,000 patients (OP&apos;s) to date.
+              </p>
 
-            <dl className="md:col-span-3 flex items-start gap-gutter-md">
-              <div className="flex flex-col-reverse gap-0.5">
-                <dt className="font-body text-xs text-hero-muted">Years of experience</dt>
-                <dd className="font-display text-headline-md font-light text-hero-accent tabular-nums">
-                  10+
-                </dd>
+              <div className="border-t border-white/15 pt-4">
+                <p className="font-body text-body-sm text-hero-text leading-relaxed">
+                  <span className="font-semibold text-hero-accent">Education:</span>{' '}
+                  {CLINIC_INFO.dentalEducation}
+                </p>
               </div>
-              <div className="w-px self-stretch bg-white/15" aria-hidden="true" />
-              <div className="flex flex-col-reverse gap-0.5">
-                <dt className="font-body text-xs text-hero-muted">
-                  Patients (OP&apos;s) cared for &amp; counting
-                </dt>
-                <dd className="font-display text-headline-md font-light text-hero-accent tabular-nums">
-                  22,000
-                </dd>
-              </div>
-            </dl>
+
+              <dl className="grid grid-cols-2 gap-3 pt-1">
+                <div className="rounded-xl hero-surface-chip p-3.5 sm:p-4 flex flex-col-reverse gap-1">
+                  <dt className="font-body text-xs text-hero-body/90 leading-snug">
+                    Years of experience
+                  </dt>
+                  <dd className="font-display text-[26px] sm:text-[28px] font-light text-hero-accent leading-none tabular-nums">
+                    10+
+                  </dd>
+                </div>
+                <div className="rounded-xl hero-surface-chip p-3.5 sm:p-4 flex flex-col-reverse gap-1">
+                  <dt className="font-body text-xs text-hero-body/90 leading-snug">
+                    Patients (OP&apos;s) cared for &amp; counting
+                  </dt>
+                  <dd className="font-display text-[26px] sm:text-[28px] font-light text-hero-accent leading-none tabular-nums">
+                    22,000
+                  </dd>
+                </div>
+              </dl>
+            </aside>
           </div>
         </section>
       </div>

@@ -73,7 +73,7 @@ export function SocialLinks({ variant, className = '' }: SocialLinksProps) {
   const baseLinkClasses =
     variant === 'light'
       ? 'inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border border-outline-variant bg-surface-container-lowest text-primary-container shadow-[0_2px_6px_rgba(7,94,99,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] hover:border-primary-container transition-colors duration-state-change shrink-0'
-      : 'inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border border-on-primary/30 bg-black/15 text-on-primary-container shadow-[0_2px_6px_rgba(3,34,37,0.22),inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-black/25 hover:border-secondary-container/70 focus-visible:outline-3 focus-visible:outline-secondary-container focus-visible:outline-offset-3 transition-colors duration-state-change shrink-0';
+      : 'inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full social-btn-hero focus-visible:outline-3 focus-visible:outline-secondary-container focus-visible:outline-offset-3 transition-colors duration-state-change shrink-0';
 
   const pressingClass =
     variant === 'light' ? 'social-btn-pressing-light' : 'modal-close-btn-pressing';
