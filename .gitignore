@@ -19,3 +19,10 @@ dist/
 # SQLite databases and runtime files
 *.sqlite*
 *.db*
+
+
+/Krishna-Dental-Clinic/
+/docs/.d69649.audit-and-plan.md
+/krishna-dental-clinic-smoother _ Google AI Studio- image 1.html
+/krishna-dental-clinic-smoother _ Google AI Studio- image 1_files/
+/src/data/clinic.ts.backup
