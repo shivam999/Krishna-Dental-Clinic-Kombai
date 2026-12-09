@@ -1,30 +1,63 @@
-import krishnaDentalLogo from '../assets/krishna-dental-logo.svg';
-import advancedMicroesthetics from '../assets/certificates/advanced-microesthetics.jpg';
-import bredentFastFixed from '../assets/certificates/bredent-fast-fixed.jpg';
-import bioclearConcept from '../assets/certificates/bioclear-concept.jpg';
-import aiimsSleepApneaCme from '../assets/certificates/aiims-sleep-apnea-cme.jpg';
-import treatRetreatProtocols from '../assets/certificates/treat-retreat-clinical-protocols.jpg';
-import indirectBondedRestorations from '../assets/certificates/indirect-bonded-restorations.jpg';
-import occlusionEverydayDentistry from '../assets/certificates/occlusion-everyday-dentistry.jpg';
-import idaLifeMembership from '../assets/certificates/ida-life-membership.jpg';
-import modernEndodontics from '../assets/certificates/modern-endodontics.jpg';
+import signboardBanner from '../assets/krishna-dental-logo.svg';
+import advancedMicroestheticsImg from '../assets/certificates/advanced-microesthetics.webp';
+import aiimsSleepApneaImg from '../assets/certificates/aiims-sleep-apnea-cme.webp';
+import bioclearConceptImg from '../assets/certificates/bioclear-concept.webp';
+import bredentFastFixedImg from '../assets/certificates/bredent-fast-fixed.webp';
+import idaLifeMembershipImg from '../assets/certificates/ida-life-membership.webp';
+import indirectBondedRestorationsImg from '../assets/certificates/indirect-bonded-restorations.webp';
+import modernEndodonticsImg from '../assets/certificates/modern-endodontics.webp';
+import occlusionEverydayDentistryImg from '../assets/certificates/occlusion-everyday-dentistry.webp';
+import treatRetreatProtocolsImg from '../assets/certificates/treat-retreat-clinical-protocols.webp';
+import visionPosterImg from '../assets/images/vision_trusted_care_1796659615150.webp';
+import doctorPortraitImg from '../assets/images/dr_sarvan_portrait_1796551883178.webp';
+import doctorHeroTealImg from '../assets/images/dr_sarvan_hero_teal_1796552787942.webp';
+import doctorTreatingPatientImg from '../assets/images/dr_sarvan_treating_patient_1796559222705.webp';
+import doctorCompassionPatientsImg from '../assets/images/dr_sarvan_talking_patients_1796559828132.webp';
+import doctorSculptingLabImg from '../assets/images/dr_sarvan_sculpting_lab_1796560149650.webp';
+import doctorReadyToServeImg from '../assets/images/dr_sarvan_pockets_ready_1796560571087.webp';
+import equipmentOperatoryImg from '../assets/images/equipment_operatory_suite.webp';
+import equipmentOperatory1200Img from '../assets/images/equipment_operatory_suite-1200.webp';
+import equipmentOperatory760Img from '../assets/images/equipment_operatory_suite-760.webp';
+import equipmentDentalModelImg from '../assets/images/equipment_dental_model.webp';
+import equipmentDentalModel1200Img from '../assets/images/equipment_dental_model-1200.webp';
+import equipmentDentalModel760Img from '../assets/images/equipment_dental_model-760.webp';
 
-export type PageRoute = 'home' | 'treatments' | 'awards' | 'shoutout' | 'booking';
+export type PageRoute =
+  | 'home'
+  | 'treatments'
+  | 'awards'
+  | 'vision'
+  | 'shoutout'
+  | 'booking'
+  | 'desk';
 
-export type AwardCategory = 'all' | 'clinical' | 'community' | 'accreditation';
-
+export type AwardCategory = 'all' | 'clinical' | 'accreditation';
 export type ShoutOutCategory = 'all' | 'pain-relief' | 'preventive' | 'restorative';
 
-export interface ShoutOutItem {
+export interface BookingRequest {
   id: string;
-  authorName: string;
-  location: string;
-  category: Exclude<ShoutOutCategory, 'all'>;
-  treatment: string;
-  rating: number;
-  message: string;
-  dateLabel: string;
-  appreciations: number;
+  createdAt: string;
+  patientName: string;
+  patientAge?: string;
+  patientGender?: string;
+  patientPhone: string;
+  patientCity?: string;
+  patientState?: string;
+  visitReason: string;
+  visitDate: string;
+  timeSlot: string;
+  notes: string;
+}
+
+export interface HomepageTreatmentItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  durationOrVisits: string;
+  actionLabel: string;
+  targetPage: PageRoute;
+  bookingReason: string;
 }
 
 export interface AwardItem {
@@ -39,41 +72,37 @@ export interface AwardItem {
   citation: string;
   recipient: string;
   image: string;
+  imageWidth: number;
+  imageHeight: number;
 }
 
-export interface HomepageTreatment {
-  id: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  durationOrVisits: string;
-  actionLabel: 'Explore' | 'Schedule';
-  targetPage: PageRoute;
-  bookingReason: string;
-}
-
-export interface TimeSlotOption {
-  id: string;
+export interface ClinicCredential {
   label: string;
-  time: string;
-  session: 'Morning session' | 'Evening session';
-  shortSession: 'Morning' | 'Evening';
+  title: string;
+  detail: string;
 }
 
-export interface BookingRequest {
+export interface ShoutOutItem {
   id: string;
-  patientName: string;
-  patientPhone: string;
-  patientCity?: string;
-  patientState?: string;
-  visitReason: string;
-  visitDate: string;
-  timeSlot: string;
-  notes: string;
-  createdAt: string;
+  authorName: string;
+  location: string;
+  category: Exclude<ShoutOutCategory, 'all'>;
+  treatment: string;
+  rating: number;
+  message: string;
+  dateLabel: string;
+  appreciations: number;
+  /**
+   * True only when clinic staff have confirmed the visit.
+   * Seeded entries and newly posted entries are unverified, so the UI must not
+   * present them as verified patient reviews.
+   */
+  verified?: boolean;
 }
 
-export const INDIAN_STATES: readonly string[] = [
+export const PATIENT_GENDERS: string[] = ['Male', 'Female', 'Other', 'Prefer not to say'];
+
+export const INDIAN_STATES: string[] = [
   'Andhra Pradesh',
   'Arunachal Pradesh',
   'Assam',
@@ -113,18 +142,18 @@ export const INDIAN_STATES: readonly string[] = [
 ];
 
 export const CLINIC_IMAGES = {
-  logo: '/assets/aistudio/WhatsApp_Image_2026-12-06_at_10.11.57_PM_fed655f3.jpeg',
-  logoLight: '/assets/aistudio/WhatsApp_Image_2026-12-06_at_10.11.57_PM_fed655f3.jpeg',
-  logoDark: '/assets/aistudio/image_d0b58ae4.png',
-  doctorPortrait: '/src/assets/images/dr_sarvan_portrait_1796551883178.jpg',
-  doctorHeroTeal: '/src/assets/images/dr_sarvan_hero_teal_1796552787942.jpg',
-  doctorTreatingPatient: '/src/assets/images/dr_sarvan_treating_patient_1796559222705.jpg',
-  doctorCompassionPatients: '/src/assets/images/dr_sarvan_talking_patients_1796559828132.jpg',
-  doctorSculptingLab: '/src/assets/images/dr_sarvan_sculpting_lab_1796560149650.jpg',
-  doctorReadyToServe: '/src/assets/images/dr_sarvan_pockets_ready_1796560571087.jpg',
-  consultationPhoto:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDYrlkVpIcmdnXjQrtjIE-Grm2442mAa-mkx4Q7Hd4X4WTqwXbLcKRqJZyKI9lfnk2paG-e-inH_gnRwMQuYonsw6Xpt_CFDbO5aGFER-ot7n8fmvuQSofNOYV-n4Sb4f5S2Q_5ePLYMjmWH8iE-T1qkJVBAB4YzjK6tqymo0N10fKkqi9m-4vpUp_XwU2g149ZXf3G54E7yLRCYm9Ymyy8fUTOYfsqI3JMYg6GgW6HtaSm08t26hpvX31b2IdUrkY7EpM',
-  signboardBanner: krishnaDentalLogo,
+  logo: '/assets/clinic-logo-light.webp',
+  logoPdf: '/assets/clinic-logo-light.jpg',
+  logoLight: '/assets/clinic-logo-light.webp',
+  logoDark: '/assets/clinic-logo-dark.webp',
+  doctorPortrait: doctorPortraitImg,
+  doctorHeroTeal: doctorHeroTealImg,
+  doctorTreatingPatient: doctorTreatingPatientImg,
+  doctorCompassionPatients: doctorCompassionPatientsImg,
+  doctorSculptingLab: doctorSculptingLabImg,
+  doctorReadyToServe: doctorReadyToServeImg,
+  visionPoster: visionPosterImg,
+  signboardBanner,
 } as const;
 
 export const CLINIC_INFO = {
@@ -136,18 +165,63 @@ export const CLINIC_INFO = {
   doctorExperience: '10+ years',
   patientsTreated: 'Approximately 22,000',
   dentalEducation: 'BDS · Narayana Dental College and Hospital, Nellore',
-  doctorBio: 'Dr. Saravan Kumar Vemula is a BDS-qualified Lead General Dentist and Bio Clear Specialist with a decade of experience in treating dental conditions and performing dental procedures. He completed his Bachelor of Dental Surgery at Narayana Dental College and Hospital, Nellore, and has treated approximately 22,000 patients to date.',
+  doctorBio:
+    'Dr. Saravan Kumar Vemula is a BDS-qualified Lead General Dentist and Bio Clear Specialist with a decade of experience in treating dental conditions and performing dental procedures. He completed his Bachelor of Dental Surgery at Narayana Dental College and Hospital, Nellore, and has treated approximately 22,000 patients to date.',
   locationShort: 'Chilakaluripet, AP',
   locationRegion: 'Chilakaluripet · Palnadu 522616',
   address:
     'Opposite Sri Venkateswara Arya Vysya Kalyana Mandapam, Chilakaluripet, Andhra Pradesh 522616',
   phoneDisplay: '099486 04141',
   phoneHref: 'tel:+919948604141',
+  alternatePhoneDisplay: '93939 88929',
+  alternatePhoneHref: 'tel:+919393988929',
+  whatsappHref:
+    'https://wa.me/919948604141?text=Hello%20Krishna%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment.',
   hoursWeekday: '9:00 AM – 8:00 PM',
   hoursSunday: '10:30 AM – 3:00 PM',
+  consultationFee: '₹300',
   mapsUrl:
     'https://maps.google.com/?q=Opposite+Sri+Venkateswara+Arya+Vysya+Kalyana+Mandapam+Chilakaluripet+522616',
 } as const;
+
+export interface SocialLink {
+  id: 'facebook' | 'instagram' | 'youtube';
+  label: string;
+  url: string;
+}
+
+export const SOCIAL_LINKS: SocialLink[] = [
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    url: 'https://www.facebook.com/people/Krishna-Dental-Clinic/61592190778105/',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    url: 'https://www.instagram.com/krishnadentalclinic91/',
+  },
+  {
+    id: 'youtube',
+    label: 'YouTube',
+    url: 'https://www.youtube.com/@KrishnaDentalClinic-CPT',
+  },
+];
+
+export function isValidHttpsUrl(rawUrl: string): boolean {
+  const trimmed = rawUrl.trim();
+  if (!trimmed.startsWith('https://')) return false;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' && parsed.hostname.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+export function getValidSocialLinks(links: SocialLink[] = SOCIAL_LINKS): SocialLink[] {
+  return links.filter((link) => isValidHttpsUrl(link.url));
+}
 
 export const OTHER_VISIT_REASON = 'Others';
 
@@ -179,7 +253,7 @@ export const HEADER_QUICK_REASONS: { label: string; bookingReason: string }[] = 
   { label: 'Crowns & Implants', bookingReason: 'Crowns, Bridges, or Dentures' },
 ];
 
-export const HOMEPAGE_TREATMENTS: HomepageTreatment[] = [
+export const HOMEPAGE_TREATMENTS: HomepageTreatmentItem[] = [
   {
     id: 'home-checkup-scaling',
     title: 'Checkup & scaling',
@@ -242,51 +316,6 @@ export const HOMEPAGE_TREATMENTS: HomepageTreatment[] = [
   },
 ];
 
-export const TIME_SLOTS: TimeSlotOption[] = [
-  {
-    id: '10:00 AM (Morning)',
-    label: '10:00 AM (Morning)',
-    time: '10:00 AM',
-    session: 'Morning session',
-    shortSession: 'Morning',
-  },
-  {
-    id: '11:15 AM (Morning)',
-    label: '11:15 AM (Morning)',
-    time: '11:15 AM',
-    session: 'Morning session',
-    shortSession: 'Morning',
-  },
-  {
-    id: '12:30 PM (Morning)',
-    label: '12:30 PM (Morning)',
-    time: '12:30 PM',
-    session: 'Morning session',
-    shortSession: 'Morning',
-  },
-  {
-    id: '5:00 PM (Evening)',
-    label: '5:00 PM (Evening)',
-    time: '5:00 PM',
-    session: 'Evening session',
-    shortSession: 'Evening',
-  },
-  {
-    id: '6:15 PM (Evening)',
-    label: '6:15 PM (Evening)',
-    time: '6:15 PM',
-    session: 'Evening session',
-    shortSession: 'Evening',
-  },
-  {
-    id: '7:30 PM (Evening)',
-    label: '7:30 PM (Evening)',
-    time: '7:30 PM',
-    session: 'Evening session',
-    shortSession: 'Evening',
-  },
-];
-
 export const CLINIC_AWARDS: AwardItem[] = [
   {
     id: 'advanced-microesthetics-2025',
@@ -296,10 +325,14 @@ export const CLINIC_AWARDS: AwardItem[] = [
     organization: 'Esthetrix Training Academy, Hyderabad',
     year: '2025',
     location: 'Hyderabad',
-    description: 'Completed a two-day masterclass in Advanced Microesthetics on 22–23 November 2025, led by Dr. Jose Thomas.',
-    citation: 'Certificate of participation in the two-day Advanced Microesthetics masterclass, held at Esthetrix Training Academy, Hyderabad, on 22–23 November 2025.',
+    description:
+      'Completed a two-day masterclass in Advanced Microesthetics on 22–23 November 2025, led by Dr. Jose Thomas.',
+    citation:
+      'Certificate of participation in the two-day Advanced Microesthetics masterclass, held at Esthetrix Training Academy, Hyderabad, on 22–23 November 2025.',
     recipient: 'Dr. Saravan Kumar Vemula',
-    image: advancedMicroesthetics,
+    image: advancedMicroestheticsImg,
+    imageWidth: 406,
+    imageHeight: 277,
   },
   {
     id: 'bredent-fast-fixed-2025',
@@ -309,10 +342,14 @@ export const CLINIC_AWARDS: AwardItem[] = [
     organization: 'Bredent',
     year: '2025',
     location: 'Hyderabad',
-    description: 'Completed two days of intensive training and hands-on sessions covering surgical and restorative aspects, from diagnosis to immediate loading with the Fast & Fixed protocol, on 7–8 November 2025.',
-    citation: 'Certificate of accomplishment for the Bredent Fast & Fixed protocol training, 7–8 November 2025, Hyderabad.',
+    description:
+      'Completed two days of intensive training and hands-on sessions covering surgical and restorative aspects, from diagnosis to immediate loading with the Fast & Fixed protocol, on 7–8 November 2025.',
+    citation:
+      'Certificate of accomplishment for the Bredent Fast & Fixed protocol training, 7–8 November 2025, Hyderabad.',
     recipient: 'Dr. Saravan Kumar Vemula',
-    image: bredentFastFixed,
+    image: bredentFastFixedImg,
+    imageWidth: 440,
+    imageHeight: 277,
   },
   {
     id: 'bioclear-concept-2025',
@@ -322,10 +359,14 @@ export const CLINIC_AWARDS: AwardItem[] = [
     organization: 'Bioclear · Dr. Pratiek Gupta',
     year: '2025',
     location: 'India',
-    description: 'Attended a three-day masterclass on the Bioclear Concept from 28–30 August 2025, conducted by Dr. Pratiek Gupta.',
-    citation: 'Certificate recognising participation in the three-day Bioclear Concept masterclass, 28–30 August 2025. The supplied collage contains this certificate twice; it is listed once.',
+    description:
+      'Attended a three-day masterclass on the Bioclear Concept from 28–30 August 2025, conducted by Dr. Pratiek Gupta.',
+    citation:
+      'Certificate recognising participation in the three-day Bioclear Concept masterclass, 28–30 August 2025. The supplied collage contains this certificate twice; it is listed once.',
     recipient: 'Dr. Saravan Kumar Vemula',
-    image: bioclearConcept,
+    image: bioclearConceptImg,
+    imageWidth: 394,
+    imageHeight: 277,
   },
   {
     id: 'aiims-sleep-apnea-cme-2025',
@@ -335,10 +376,14 @@ export const CLINIC_AWARDS: AwardItem[] = [
     organization: 'AIIMS Mangalagiri · Department of Dentistry',
     year: '2025',
     location: 'Mangalagiri, Andhra Pradesh',
-    description: 'Participated in the interdisciplinary CME and workshop on Obstructive Sleep Apnea, organised on 22 March 2025 in collaboration with the listed medical departments and endorsed by the Indian Society of Pedodontics & Preventive Dentistry.',
-    citation: 'Certificate of participation in the “CME & Workshop on Obstructive Sleep Apnea: An Interdisciplinary conundrum”, 22 March 2025, AIIMS Mangalagiri.',
+    description:
+      'Participated in the interdisciplinary CME and workshop on Obstructive Sleep Apnea, organised on 22 March 2025 in collaboration with the listed medical departments and endorsed by the Indian Society of Pedodontics & Preventive Dentistry.',
+    citation:
+      'Certificate of participation in the “CME & Workshop on Obstructive Sleep Apnea: An Interdisciplinary conundrum”, 22 March 2025, AIIMS Mangalagiri.',
     recipient: 'Dr. Saravan Kumar Vemula',
-    image: aiimsSleepApneaCme,
+    image: aiimsSleepApneaImg,
+    imageWidth: 440,
+    imageHeight: 278,
   },
   {
     id: 'treat-retreat-protocols-2023',
@@ -348,10 +393,14 @@ export const CLINIC_AWARDS: AwardItem[] = [
     organization: 'Dentsply Sirona',
     year: '2023',
     location: 'Vijayawada, Andhra Pradesh',
-    description: 'Completed hands-on training in Treat & Re-Treat clinical protocols under the guidance of Dr. Narasimhan Bhardwaj on 26 March 2023.',
-    citation: 'Certificate of participation in Treat & Re-Treat: Clinical Protocols, Vijayawada, 26 March 2023.',
+    description:
+      'Completed hands-on training in Treat & Re-Treat clinical protocols under the guidance of Dr. Narasimhan Bhardwaj on 26 March 2023.',
+    citation:
+      'Certificate of participation in Treat & Re-Treat: Clinical Protocols, Vijayawada, 26 March 2023.',
     recipient: 'Dr. Saravan Kumar Vemula',
-    image: treatRetreatProtocols,
+    image: treatRetreatProtocolsImg,
+    imageWidth: 394,
+    imageHeight: 278,
   },
   {
     id: 'indirect-bonded-restorations-2025',
@@ -361,10 +410,14 @@ export const CLINIC_AWARDS: AwardItem[] = [
     organization: 'Dr. Vasanth Dental Academy & Esthetrix Training Academy',
     year: '2025',
     location: 'Hyderabad',
-    description: 'Attended a three-day hands-on masterclass on indirect restorations, veneers and smile designing on 18–20 September 2025, led by Dr. Pratiek Gupta.',
-    citation: 'Certificate for the Indirect-Bonded Restorations one-to-one masterclass, 18, 19 and 20 September 2025, Hyderabad.',
+    description:
+      'Attended a three-day hands-on masterclass on indirect restorations, veneers and smile designing on 18–20 September 2025, led by Dr. Pratiek Gupta.',
+    citation:
+      'Certificate for the Indirect-Bonded Restorations one-to-one masterclass, 18, 19 and 20 September 2025, Hyderabad.',
     recipient: 'Dr. Saravan Kumar Vemula',
-    image: indirectBondedRestorations,
+    image: indirectBondedRestorationsImg,
+    imageWidth: 406,
+    imageHeight: 263,
   },
   {
     id: 'occlusion-everyday-dentistry-2026',
@@ -374,10 +427,14 @@ export const CLINIC_AWARDS: AwardItem[] = [
     organization: 'Esthetrix Training Academy',
     year: '2026',
     location: 'Not specified',
-    description: 'Completed a Continuing Dental Education hands-on skill enhancement training programme in Occlusion in Everyday Dentistry in March 2026.',
-    citation: 'Certificate for successfully completing the CDE hands-on skill enhancement training programme in Occlusion in Everyday Dentistry, March 2026.',
+    description:
+      'Completed a Continuing Dental Education hands-on skill enhancement training programme in Occlusion in Everyday Dentistry in March 2026.',
+    citation:
+      'Certificate for successfully completing the CDE hands-on skill enhancement training programme in Occlusion in Everyday Dentistry, March 2026.',
     recipient: 'Dr. Saravan Kumar Vemula',
-    image: occlusionEverydayDentistry,
+    image: occlusionEverydayDentistryImg,
+    imageWidth: 386,
+    imageHeight: 263,
   },
   {
     id: 'ida-life-membership',
@@ -387,10 +444,14 @@ export const CLINIC_AWARDS: AwardItem[] = [
     organization: 'Indian Dental Association',
     year: 'Not specified',
     location: 'India',
-    description: 'The supplied certificate identifies Dr. Saravan Kumar as an IDA Life Member and Proud Member.',
-    citation: 'Indian Dental Association Life Membership Certificate. No issue date is visible in the supplied image.',
+    description:
+      'The supplied certificate identifies Dr. Saravan Kumar as an IDA Life Member and Proud Member.',
+    citation:
+      'Indian Dental Association Life Membership Certificate. No issue date is visible in the supplied image.',
     recipient: 'Dr. Saravan Kumar',
-    image: idaLifeMembership,
+    image: idaLifeMembershipImg,
+    imageWidth: 200,
+    imageHeight: 263,
   },
   {
     id: 'modern-endodontics-2017',
@@ -401,105 +462,61 @@ export const CLINIC_AWARDS: AwardItem[] = [
     year: '2017',
     location: 'Not specified',
     description: 'Completed Module 1 — Essential Endodontics in March 2017.',
-    citation: 'Certificate of appreciation for completing the Comprehensive Course in Modern Endodontics, Module 1 — Essential Endodontics, March 2017.',
+    citation:
+      'Certificate of appreciation for completing the Comprehensive Course in Modern Endodontics, Module 1 — Essential Endodontics, March 2017.',
     recipient: 'Dr. Vemula Saravan Kumar',
-    image: modernEndodontics,
+    image: modernEndodonticsImg,
+    imageWidth: 238,
+    imageHeight: 263,
   },
 ];
 
-export const CLINIC_CREDENTIALS: readonly {
-  label: string;
-  title: string;
-  detail: string;
-}[] = [
-  {
-    label: 'Statutory Registration',
-    title: 'Dental Council of India (DCI) Registered',
-    detail: 'Licensed clinical practice led by Dr. Saravan Kumar Vemula, BDS.',
+export interface IllustrativeRender {
+  /** Largest derivative, also used as the plain `src` fallback. */
+  src: string;
+  /** Responsive candidates, ordered small to large. */
+  srcSet: string;
+  /** Intrinsic width of the largest derivative (prevents layout shift). */
+  width: number;
+  /** Intrinsic height of the largest derivative (prevents layout shift). */
+  height: number;
+  alt: string;
+}
+
+export type IllustrativeRenderKey = 'operatory' | 'dentalModel';
+
+/** Shown with every generated render so it is never read as a clinic photograph. */
+export const ILLUSTRATIVE_RENDER_CAPTION =
+  'Illustrative render. Not a photograph of Krishna Dental Clinic.';
+
+export const ILLUSTRATIVE_RENDERS: Record<IllustrativeRenderKey, IllustrativeRender> = {
+  operatory: {
+    src: equipmentOperatoryImg,
+    srcSet: `${equipmentOperatory760Img} 760w, ${equipmentOperatory1200Img} 1200w, ${equipmentOperatoryImg} 1672w`,
+    width: 1672,
+    height: 941,
+    alt: 'Illustrative render of a dental operatory with a teal dental chair, overhead operating light, chairside monitor and instrument delivery unit.',
   },
-  {
-    label: 'Infection Safety',
-    title: '4-Stage Class-B Autoclave Protocol',
-    detail: 'Individually pouched, sterilized instruments for every single patient.',
+  dentalModel: {
+    src: equipmentDentalModelImg,
+    srcSet: `${equipmentDentalModel760Img} 760w, ${equipmentDentalModel1200Img} 1200w, ${equipmentDentalModelImg} 1740w`,
+    width: 1740,
+    height: 904,
+    alt: 'Illustrative render of a full-arch dental model mounted in a clear acrylic frame.',
   },
-  {
-    label: 'Diagnostic Precision',
-    title: 'Low-Dose Digital RVG X-Rays',
-    detail: 'Instant chairside imaging with written treatment and fee plans.',
-  },
+};
+
+export const CLINIC_CREDENTIALS: ClinicCredential[] = [
+  // Public credential claims are intentionally withheld until the clinic
+  // confirms the exact registration, equipment and protocol details.
 ];
 
+/**
+ * Sample entries written for the site build. They are NOT clinic-verified
+ * patient reviews, so every item stays `verified: false` (the default) until
+ * clinic staff confirm a visit. The shoutout wall must label them as such.
+ */
 export const INITIAL_SHOUTOUTS: ShoutOutItem[] = [
-  {
-    id: 'so-1',
-    authorName: 'Venkata Rao Muppalla',
-    location: 'Chilakaluripet',
-    category: 'pain-relief',
-    treatment: 'Root canal & zirconia crown',
-    rating: 5,
-    message:
-      'I walked in with severe molar pain and expected multiple painful visits. Dr. Saravan explained the digital X-ray clearly in Telugu, completed the root canal comfortably, and gave the exact fee upfront.',
-    dateLabel: 'Nov 2026',
-    appreciations: 14,
-  },
-  {
-    id: 'so-2',
-    authorName: 'Padmavathi Konduru',
-    location: 'Subbaiah Thota, Chilakaluripet',
-    category: 'restorative',
-    treatment: 'Complete dentures',
-    rating: 5,
-    message:
-      'Booked for my mother who is 68. The ground-floor clinic entry made it effortless for her, and the follow-up fit adjustment ensured she can eat and speak comfortably without sore spots.',
-    dateLabel: 'Oct 2026',
-    appreciations: 11,
-  },
-  {
-    id: 'so-3',
-    authorName: 'Srinivasulu Reddy K.',
-    location: 'Narasaraopet Road',
-    category: 'preventive',
-    treatment: 'Checkup & scaling',
-    rating: 5,
-    message:
-      'Spotless clinic and zero waiting hassle when booked online. Ultrasonic scaling took less than 30 minutes and solved my gum bleeding without sensitivity.',
-    dateLabel: 'Oct 2026',
-    appreciations: 9,
-  },
-  {
-    id: 'so-4',
-    authorName: 'Anusha & Karthik Yarlagadda',
-    location: 'Chilakaluripet',
-    category: 'restorative',
-    treatment: 'Ceramic braces',
-    rating: 5,
-    message:
-      'Started orthodontic treatment for our daughter here. The monthly installment plan and transparent written estimate made planning easy for our family.',
-    dateLabel: 'Sep 2026',
-    appreciations: 12,
-  },
-  {
-    id: 'so-5',
-    authorName: 'Shaik Mastan Vali',
-    location: 'Purushothapatnam',
-    category: 'pain-relief',
-    treatment: 'Wisdom tooth extraction',
-    rating: 5,
-    message:
-      'Got a same-day evening slot for an impacted wisdom tooth. Local anesthesia worked smoothly, recovery instructions were simple, and swelling settled within two days.',
-    dateLabel: 'Aug 2026',
-    appreciations: 8,
-  },
-  {
-    id: 'so-6',
-    authorName: 'Lakshmi Prasanna G.',
-    location: 'Chilakaluripet',
-    category: 'preventive',
-    treatment: 'Tooth-colored fillings',
-    rating: 5,
-    message:
-      'Had two front cavities repaired in a single morning visit. The composite shade matches my natural enamel so closely that you cannot tell there was ever a filling.',
-    dateLabel: 'Jul 2026',
-    appreciations: 10,
-  },
+  // No sample testimonials are published. Add only genuine, consented,
+  // clinic-reviewed patient feedback through an approved moderation process.
 ];

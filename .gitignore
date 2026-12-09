@@ -1,8 +1,21 @@
-﻿node_modules/
+node_modules/
 dist/
 .env
 .env.*
 !.env.example
 .firebase/
+.aistudio/
+/data/
 .DS_Store
 *.log
+
+# SQLite databases and temporary files
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# SQLite databases and runtime files
+*.sqlite*
+*.db*

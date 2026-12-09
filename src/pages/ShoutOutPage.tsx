@@ -9,6 +9,7 @@ import {
 } from '../data/clinic';
 import { ClinicImage } from '../components/ClinicImage';
 import { DoctorEmblem } from '../components/DoctorEmblem';
+import { UpwardSelect } from '../components/UpwardSelect';
 
 interface ShoutOutPageProps {
   shoutouts: ShoutOutItem[];
@@ -72,7 +73,7 @@ export function ShoutOutPage({
   const averageRating =
     shoutouts.length > 0
       ? (shoutouts.reduce((sum, item) => sum + item.rating, 0) / shoutouts.length).toFixed(1)
-      : '5.0';
+      : '—';
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -113,85 +114,92 @@ export function ShoutOutPage({
 
   return (
     <>
-      {/* Violet Hero Banner */}
-      <section className="bg-primary-container text-on-primary-container py-gutter-lg md:py-gutter-xl">
-        <div className="max-w-6xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
-          {/* Left: Headline + Dual White Pill CTAs */}
-          <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
-            <div className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-md text-on-primary-container tracking-wider uppercase">
-                Patient Stories · Palnadu
-              </span>
-              <h1 className="font-display text-[22px] leading-[28px] sm:text-[24px] sm:leading-[30px] md:text-[26px] md:leading-[32px] tracking-[-0.3px] font-semibold text-on-primary-container text-balance">
-                Patient shoutouts &amp; kind words
-              </h1>
-              <p className="font-body text-body-md text-on-primary-container text-pretty">
-                Read what families and neighbors say about their visits with{' '}
-                <span className="inline-flex items-center gap-1 align-middle font-medium">
-                  <DoctorEmblem variant="dark" className="w-6 h-6 shrink-0" />
-                  <span>{CLINIC_INFO.doctorFull}</span>
+      {/* Hero Banner */}
+      <div className="px-2 sm:px-4 md:px-6 pt-4 md:pt-6 bg-surface">
+        <section className="max-w-7xl mx-auto rounded-[24px] md:rounded-[32px] surface-hero rim-hero text-hero-text py-8 md:py-12 overflow-hidden">
+          <div className="max-w-6xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
+            {/* Left: Headline + Pill CTAs */}
+            <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div className="flex flex-col gap-2">
+                <span className="font-label text-label-sm text-hero-accent tracking-[0.14em] uppercase">
+                  Patient Stories · Palnadu
                 </span>
-                , or leave a shoutout after your appointment.
-              </p>
-            </div>
+                <h1 className="font-display text-[2rem] sm:text-[2.5rem] leading-[1.12] tracking-[-0.025em] font-light text-hero-text text-balance">
+                  Patient shoutouts &amp; kind words
+                </h1>
+                <p className="font-body text-body-md text-hero-body text-pretty leading-relaxed">
+                  Read what families and neighbors say about their visits with{' '}
+                  <span className="inline-flex items-center gap-1 align-middle font-medium text-hero-text">
+                    <DoctorEmblem variant="dark" className="w-6 h-6 shrink-0" />
+                    <span>{CLINIC_INFO.doctorFull.replace('Vemula,', 'Vemula.')}</span>
+                  </span>
+                  , or leave a shoutout after your appointment.
+                </p>
+              </div>
 
-            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-gutter-sm sm:gap-gutter-md">
-              <a
-                href="#share-shoutout"
-                className="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-gutter-md sm:px-gutter-lg py-3 rounded-full bg-surface-container-lowest text-primary hover:bg-surface-variant transition-colors duration-state-change whitespace-nowrap"
-              >
-                <MessageSquarePlus className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span className="font-label text-label-lg">Leave shoutout</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => onNavigate('booking', { scrollToForm: true })}
-                className="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-gutter-md sm:px-gutter-lg py-3 rounded-full bg-surface-container-lowest text-primary hover:bg-surface-variant transition-colors duration-state-change cursor-pointer whitespace-nowrap"
-              >
-                <span className="font-label text-label-lg">Book online</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Center: Doctor Portrait with Medical Emblem Crest */}
-          <div className="lg:col-span-3 flex justify-center">
-            <div className="relative w-44 lg:w-full max-w-xs">
-              <ClinicImage
-                src={CLINIC_IMAGES.doctorCompassionPatients}
-                alt={`${CLINIC_INFO.doctorFull} talking happily with laughing patients at ${CLINIC_INFO.clinicName}`}
-                fallbackLabel={CLINIC_INFO.doctorFull}
-                className="w-full rounded-lg border border-on-primary/30 object-cover aspect-[3/4]"
-              />
-              <div
-                title="Lead General Dentist and Bio Clear Specialist · BDS"
-                className="absolute -bottom-3 -right-3 w-11 h-11 rounded-full bg-surface-container-lowest border-2 border-primary-container text-primary flex items-center justify-center shadow-md"
-              >
-                <DoctorEmblem variant="light" className="w-8 h-8" />
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-gutter-sm sm:gap-3">
+                <a
+                  href="#share-shoutout"
+                  className="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-5 sm:px-6 py-3 rounded-full hero-cta-primary transition-colors duration-state-change whitespace-nowrap"
+                >
+                  <MessageSquarePlus className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span className="font-label text-label-lg font-semibold">Leave shoutout</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('booking', { scrollToForm: true })}
+                  className="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-5 sm:px-6 py-3 rounded-full hero-cta-secondary transition-colors duration-state-change cursor-pointer whitespace-nowrap"
+                >
+                  <span className="font-label text-label-lg">Book online</span>
+                </button>
               </div>
             </div>
-          </div>
 
-          {/* Right: Community Rating Summary Callout Box */}
-          <div className="lg:col-span-4 flex flex-col items-center gap-gutter-sm md:gap-gutter-md">
-            <div className="w-full border border-on-primary/40 bg-primary rounded-lg p-gutter-md md:p-gutter-lg text-center flex flex-col items-center gap-gutter-xs">
-              <span className="font-label text-label-lg text-on-primary tracking-wide">
-                PATIENT SHOUTOUTS
-              </span>
-              <div className="flex items-baseline justify-center gap-gutter-xs">
-                <span className="font-display text-display-lg-mobile md:text-display-lg text-on-primary tabular-nums">
-                  {averageRating} / 5
-                </span>
+            {/* Center: Doctor Portrait with Medical Emblem Crest */}
+            <div className="lg:col-span-3 flex justify-center">
+              <div className="relative w-44 lg:w-full max-w-xs">
+                <ClinicImage
+                  src={CLINIC_IMAGES.doctorCompassionPatients}
+                  alt={`${CLINIC_INFO.doctorFull} talking happily with laughing patients at ${CLINIC_INFO.clinicName}`}
+                  width={821}
+                  height={1100}
+                  loading="eager"
+                  fallbackLabel={CLINIC_INFO.doctorFull}
+                  className="w-full rounded-2xl border border-white/15 object-cover aspect-[3/4] shadow-xl"
+                />
+                <div
+                  title="Lead General Dentist and Bio Clear Specialist · BDS"
+                  className="absolute -bottom-3 -right-3 w-11 h-11 rounded-full emblem-ring flex items-center justify-center shadow-lg"
+                >
+                  <DoctorEmblem className="w-8 h-8" />
+                </div>
               </div>
-              <p className="font-body text-body-sm text-on-primary tabular-nums">
-                Based on {shoutouts.length} patient shoutouts from Chilakaluripet &amp; Palnadu
+            </div>
+
+            {/* Right: Community Rating Summary Callout Box */}
+            <div className="lg:col-span-4 flex flex-col items-center gap-gutter-sm md:gap-gutter-md">
+              <div className="w-full glass-card rounded-2xl p-6 text-center flex flex-col items-center gap-1.5 shadow-xl">
+                <span className="font-label text-label-sm text-hero-accent uppercase tracking-[0.14em]">
+                  Patient Shoutouts
+                </span>
+                <div className="flex items-baseline justify-center gap-gutter-xs">
+                  <span className="font-display text-display-lg-mobile md:text-[2.75rem] font-light text-hero-text tabular-nums">
+                    {averageRating} / 5
+                  </span>
+                </div>
+                <p className="font-body text-body-sm text-hero-body tabular-nums">
+                  {shoutouts.length > 0
+                    ? `Based on ${shoutouts.length} submitted shoutouts; not all are clinic-verified.`
+                    : 'No clinic-verified patient shoutouts are published yet.'}
+                </p>
+              </div>
+              <p className="font-body text-body-sm text-hero-muted text-center">
+                Telugu, English &amp; Hindi care · Transparent fees every visit
               </p>
             </div>
-            <p className="font-body text-body-sm md:text-body-md text-on-primary-container text-center">
-              Telugu, English &amp; Hindi care · Transparent fees every visit
-            </p>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* Filter Tabs & ShoutOuts Feed */}
       <section className="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
@@ -210,10 +218,10 @@ export function ShoutOutPage({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(tab.id)}
-                className={`px-gutter-md py-2 rounded-full font-label text-label-md sm:text-label-lg transition-colors duration-state-change cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-4 py-2 rounded-full border font-label text-label-md sm:text-label-lg transition-colors duration-state-change cursor-pointer whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'bg-primary text-on-primary'
-                    : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary'
+                    ? 'bg-primary text-on-primary border-primary font-semibold'
+                    : 'border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary/50 hover:text-on-surface'
                 }`}
               >
                 <span className="sm:hidden">
@@ -235,44 +243,49 @@ export function ShoutOutPage({
             return (
               <article
                 key={item.id}
-                className="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md md:p-gutter-lg flex flex-col justify-between gap-gutter-md md:gap-gutter-lg"
+                className="h-full surface-review rounded-2xl p-5 md:p-6 flex flex-col justify-between gap-gutter-md lux-card-hover"
               >
                 <div className="flex flex-col gap-gutter-sm">
                   <header className="flex flex-col gap-gutter-xs">
                     <div className="flex items-center justify-between gap-gutter-sm">
-                      <span className="font-body text-body-sm text-on-surface-variant truncate">
+                      <span className="font-body text-xs text-muted truncate">
                         {item.treatment} · {item.dateLabel}
                       </span>
                       <span
                         aria-label={`${item.rating} out of 5 stars`}
-                        className="inline-flex items-center gap-1 font-mono text-mono-md text-primary bg-surface-variant px-gutter-sm py-0.5 rounded-full tabular-nums shrink-0 whitespace-nowrap"
+                        className="inline-flex items-center gap-1 font-mono text-label-md text-primary bg-surface-variant border border-primary/30 px-2.5 py-0.5 rounded-full tabular-nums shrink-0 whitespace-nowrap"
                       >
                         <Star className="w-3.5 h-3.5 fill-primary text-primary" aria-hidden="true" />
                         <span>{item.rating}.0</span>
                       </span>
                     </div>
                     <h2 className="font-title text-title-lg text-on-surface">{item.authorName}</h2>
-                    <p className="font-label text-label-md text-on-surface-variant">
+                    <p className="font-label text-label-md text-muted">
                       {item.location}
                     </p>
                   </header>
-                  <p className="font-body text-body-md text-on-surface-variant">
+                  <p className="font-body text-body-md text-on-surface-variant leading-relaxed">
                     &ldquo;{item.message}&rdquo;
                   </p>
                 </div>
 
-                <footer className="pt-gutter-sm md:pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
-                  <span className="font-body text-body-sm text-on-surface-variant">
-                    Verified clinic visit
-                  </span>
+                <footer className="pt-gutter-sm border-t border-border-review flex items-center justify-between gap-gutter-sm">
+                  {item.verified ? (
+                    <span className="inline-flex items-center gap-1.5 font-body text-xs text-muted">
+                      <span className="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true" />
+                      <span>Verified clinic visit</span>
+                    </span>
+                  ) : (
+                    <span className="font-body text-xs text-muted">Not yet verified by the clinic</span>
+                  )}
                   <button
                     type="button"
                     aria-pressed={isAppreciated}
                     onClick={() => onToggleAppreciate(item.id)}
-                    className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full border font-mono text-label-md tabular-nums transition-colors duration-state-change cursor-pointer whitespace-nowrap ${
+                    className={`inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full border font-mono text-label-md tabular-nums transition-colors duration-state-change cursor-pointer whitespace-nowrap ${
                       isAppreciated
-                        ? 'border-primary bg-surface-variant text-primary'
-                        : 'border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary'
+                        ? 'border-primary/60 bg-surface-variant text-primary'
+                        : 'border-border-avatar bg-surface-container text-on-surface-variant hover:border-primary/50 hover:text-primary'
                     }`}
                   >
                     <Heart
@@ -290,17 +303,17 @@ export function ShoutOutPage({
         {/* Share a ShoutOut Composer */}
         <section
           id="share-shoutout"
-          className="mt-gutter-xl md:mt-section bg-surface-variant border border-outline-variant rounded-lg p-gutter-md md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start"
+          className="mt-gutter-xl md:mt-section bg-surface-container-low border border-border-panel rounded-[24px] p-gutter-md md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start"
         >
           <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
-            <h2 className="font-headline text-headline-md text-on-surface">
+            <h2 className="font-headline text-headline-md font-light text-on-surface">
               Share your own shoutout
             </h2>
-            <p className="font-body text-body-md text-on-surface-variant">
+            <p className="font-body text-body-md text-on-surface-variant leading-relaxed">
               Visited {CLINIC_INFO.clinicName} recently? Your note helps neighbors in
               Chilakaluripet know what to expect before booking their dental checkup or treatment.
             </p>
-            <div className="pt-gutter-xs flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+            <div className="pt-gutter-xs flex flex-col gap-gutter-xs font-body text-body-sm text-muted">
               <span>· Share your experience in English, Telugu, or Hindi</span>
               <span>· Mention the procedure so other patients can find it easily</span>
               <span>· Appears immediately in the shoutouts wall above</span>
@@ -310,7 +323,7 @@ export function ShoutOutPage({
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md"
+            className="lg:col-span-7 bg-surface-container-lowest border border-border-panel rounded-2xl p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <label className="flex flex-col gap-gutter-xs">
@@ -321,7 +334,7 @@ export function ShoutOutPage({
                   value={authorName}
                   onChange={(e) => setAuthorName(e.target.value)}
                   placeholder="e.g. Ramesh Babu"
-                  className="w-full rounded border border-outline bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                  className="w-full rounded-xl border border-outline bg-surface-container px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                 />
               </label>
 
@@ -332,26 +345,31 @@ export function ShoutOutPage({
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="Chilakaluripet"
-                  className="w-full rounded border border-outline bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                  className="w-full rounded-xl border border-outline bg-surface-container px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                 />
               </label>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-              <label className="flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-md text-on-surface">Treatment received</span>
-                <select
-                  value={treatmentIndex}
-                  onChange={(e) => setTreatmentIndex(Number(e.target.value))}
-                  className="ios-select w-full rounded-2xl border border-outline bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer"
+              <div className="flex flex-col gap-gutter-xs">
+                <label
+                  htmlFor="shoutout-treatment"
+                  className="self-start font-label text-label-md text-on-surface"
                 >
-                  {TREATMENT_OPTIONS.map((opt, idx) => (
-                    <option key={opt.label} value={idx}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  Treatment received
+                </label>
+                <UpwardSelect
+                  id="shoutout-treatment"
+                  ariaLabel="Select treatment received"
+                  searchPlaceholder="Type to filter treatment..."
+                  value={String(treatmentIndex)}
+                  options={TREATMENT_OPTIONS.map((opt, idx) => ({
+                    value: String(idx),
+                    label: opt.label,
+                  }))}
+                  onChange={(val) => setTreatmentIndex(Number(val))}
+                />
+              </div>
 
               <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-md text-on-surface">Experience rating</span>
@@ -366,10 +384,10 @@ export function ShoutOutPage({
                         aria-checked={rating === starValue}
                         aria-label={`${starValue} star${starValue > 1 ? 's' : ''}`}
                         onClick={() => setRating(starValue)}
-                        className={`inline-flex items-center justify-center w-11 h-11 rounded-lg border transition-colors cursor-pointer ${
+                        className={`inline-flex items-center justify-center w-11 h-11 rounded-xl border transition-colors cursor-pointer ${
                           active
-                            ? 'border-primary bg-surface-variant text-primary'
-                            : 'border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary'
+                            ? 'border-primary/70 bg-surface-variant text-primary'
+                            : 'border-border-avatar bg-surface-container text-muted hover:border-primary/50'
                         }`}
                       >
                         <Star
@@ -391,14 +409,14 @@ export function ShoutOutPage({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell others how your consultation or treatment went with Dr. Saravan Kumar Vemula..."
-                className="w-full rounded border border-outline bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                className="w-full rounded-xl border border-outline bg-surface-container px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
               />
             </label>
 
             {formError && (
               <div
                 role="alert"
-                className="bg-error-container border border-error rounded-lg p-gutter-sm flex items-start gap-gutter-sm text-on-error-container"
+                className="bg-error-container border border-error/50 rounded-xl p-gutter-sm flex items-start gap-gutter-sm text-on-error-container"
               >
                 <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="font-body text-body-sm">{formError}</span>
@@ -408,9 +426,9 @@ export function ShoutOutPage({
             {submittedSuccess && (
               <div
                 role="status"
-                className="bg-surface-variant border border-primary rounded-lg p-gutter-sm flex items-start gap-gutter-sm text-on-surface"
+                className="bg-status-confirmed-bg border border-status-confirmed-border rounded-xl p-gutter-sm flex items-start gap-gutter-sm text-on-surface"
               >
-                <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2 className="w-5 h-5 text-status-confirmed-text shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="font-body text-body-sm">
                   Thank you for your shoutout! It is now live on the wall above.
                 </span>
@@ -420,10 +438,10 @@ export function ShoutOutPage({
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer whitespace-nowrap"
               >
                 <MessageSquarePlus className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span className="font-label text-label-lg">Post shoutout</span>
+                <span className="font-label text-label-lg font-semibold">Post shoutout</span>
               </button>
             </div>
           </form>

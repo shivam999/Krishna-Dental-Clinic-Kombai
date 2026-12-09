@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { useTheme } from '../context/ThemeContext';
 import { CLINIC_IMAGES } from '../data/clinic';
 
 interface DoctorEmblemProps {
@@ -9,6 +10,7 @@ interface DoctorEmblemProps {
    * for light surfaces.
    * 'dark' uses the black-background clinic logo with luminous white & aqua-teal
    * linework and 3D depth for teal/dark surfaces.
+   * When omitted, automatically follows the active website theme.
    */
   variant?: 'light' | 'dark';
 }
@@ -21,22 +23,22 @@ interface DoctorEmblemProps {
  */
 export function DoctorEmblem({ className = 'w-8 h-8', variant }: DoctorEmblemProps) {
   const rawId = useId();
+  const { theme } = useTheme();
   const filterId = `kdc-emblem-3d-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  const resolvedVariant: 'light' | 'dark' =
-    variant ?? (className.includes('text-on-primary') ? 'dark' : 'light');
+  const resolvedVariant: 'light' | 'dark' = variant ?? theme;
 
   const isDark = resolvedVariant === 'dark';
   const logoSrc = isDark ? CLINIC_IMAGES.logoDark : CLINIC_IMAGES.logoLight;
 
   // sRGB color matrices extract true alpha transparency from the white/black backgrounds
-  // and map the tooth outline & inner motif to Krishna Dental Clinic's teal palette (#054F57 / #087E83).
+  // and map the tooth outline & inner motif to Krishna Dental Clinic's luminous cyan-teal palette (#77D1D4 / #295E60).
   const matrixValues = isDark
-    ? '0.95 0.03 0.02 0 0  0 0.74 0.26 0 0  0 0.26 0.74 0 0  2.45 2.45 2.45 0 -0.18'
+    ? '0.96 0.04 0 0 0  0 0.88 0.14 0 0  0 0.22 0.80 0 0  2.45 2.45 2.45 0 -0.18'
     : '0.96 0 0 0 0.02  0 0.50 0.16 0 0.30  0 0.18 0.46 0 0.33  -1.65 -1.65 -1.65 0 4.78';
 
-  const extrudeColor = isDark ? '#02373C' : '#033A40';
-  const shadowColor = isDark ? '#011B1E' : '#033035';
-  const shadowOpacity = isDark ? '0.62' : '0.45';
+  const extrudeColor = isDark ? '#0B2F32' : '#033A40';
+  const shadowColor = isDark ? '#000000' : '#033035';
+  const shadowOpacity = isDark ? '0.72' : '0.45';
 
   return (
     <svg

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AdvancedMarker,
+  APIProvider,
   InfoWindow,
   Map as GoogleMap,
   Pin,
@@ -280,8 +281,8 @@ function ClinicRouteLayer({
         const newPolylines = primaryRoute.createPolylines();
         newPolylines.forEach((polyline: google.maps.Polyline) => {
           polyline.setOptions({
-            strokeColor: '#5300B7',
-            strokeOpacity: 0.9,
+            strokeColor: '#0D7C80',
+            strokeOpacity: 0.92,
             strokeWeight: 6,
           });
           polyline.setMap(map);
@@ -346,31 +347,40 @@ function ClinicMarkerWithInfoWindow({
         title={CLINIC_INFO.clinicName}
         onClick={() => onToggleInfo(!infoOpen)}
       >
-        <Pin background="#5300B7" borderColor="#3B0082" glyphColor="#FFFFFF" scale={1.15} />
+        <Pin background="#07272A" borderColor="#77D1D4" glyphColor="#77D1D4" scale={1.15} />
       </AdvancedMarker>
       {infoOpen && marker && (
         <InfoWindow anchor={marker} maxWidth={260} onCloseClick={() => onToggleInfo(false)}>
-          <div className="flex flex-col gap-1.5 p-1 font-body text-on-surface">
-            <span className="font-headline text-title-md text-primary">
+          <div className="flex flex-col gap-1.5 p-1 font-body text-[#111827]">
+            <span className="font-headline text-title-md text-[#075E63] font-semibold">
               {CLINIC_INFO.clinicName}
             </span>
-            <span className="inline-flex items-center gap-1 text-body-sm text-on-surface-variant">
+            <span className="inline-flex items-center gap-1 text-body-sm text-[#4B5563]">
               <DoctorEmblem variant="light" className="w-5 h-5 shrink-0" />
               <span>{CLINIC_INFO.doctorFull}</span>
             </span>
-            <span className="text-label-md text-on-surface-variant">
+            <span className="text-label-md text-[#4B5563]">
               {clinicPlace.formattedAddress}
             </span>
-            <span className="font-mono text-label-md text-on-surface tabular-nums">
+            <span className="font-mono text-label-md text-[#111827] tabular-nums">
               Mon–Sat: {CLINIC_INFO.hoursWeekday}
             </span>
-            <a
-              href={CLINIC_INFO.phoneHref}
-              className="inline-flex items-center gap-1 font-mono text-label-md text-primary underline tabular-nums pt-0.5"
-            >
-              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{CLINIC_INFO.phoneDisplay}</span>
-            </a>
+            <div className="flex flex-col gap-0.5 pt-0.5">
+              <a
+                href={CLINIC_INFO.phoneHref}
+                className="inline-flex items-center gap-1 font-mono text-label-md text-[#075E63] underline tabular-nums"
+              >
+                <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{CLINIC_INFO.phoneDisplay}</span>
+              </a>
+              <a
+                href={CLINIC_INFO.alternatePhoneHref}
+                className="inline-flex items-center gap-1 font-mono text-label-md text-[#075E63] underline tabular-nums"
+              >
+                <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Alt: {CLINIC_INFO.alternatePhoneDisplay}</span>
+              </a>
+            </div>
           </div>
         </InfoWindow>
       )}
@@ -526,7 +536,7 @@ function DirectionsControls({
     : CLINIC_INFO.mapsUrl;
 
   return (
-    <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+    <div className="bg-surface-container-lowest border border-border-panel rounded-2xl p-gutter-md flex flex-col gap-gutter-md">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
         <div className="flex items-center gap-gutter-xs">
           <Navigation className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
@@ -537,7 +547,7 @@ function DirectionsControls({
 
         {/* Travel Mode Segmented Control */}
         <div
-          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-surface-container-low border border-outline-variant self-start sm:self-auto max-w-full"
+          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-surface-container border border-outline-variant self-start sm:self-auto max-w-full"
           role="radiogroup"
           aria-label="Travel mode"
         >
@@ -553,8 +563,8 @@ function DirectionsControls({
                 onClick={() => onChangeTravelMode(mode.id)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label text-label-md transition-colors cursor-pointer whitespace-nowrap ${
                   active
-                    ? 'bg-primary text-on-primary'
-                    : 'text-on-surface-variant hover:text-primary'
+                    ? 'bg-primary text-on-primary font-medium'
+                    : 'text-on-surface-variant hover:text-on-surface'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -569,7 +579,7 @@ function DirectionsControls({
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
         <div ref={searchContainerRef} className="relative flex-1">
           <Search
-            className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none"
+            className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -582,13 +592,13 @@ function DirectionsControls({
             onFocus={() => setShowDropdown(true)}
             aria-label="Starting point for directions"
             placeholder="Enter starting point (e.g. Chilakaluripet Bus Stand, Narasaraopet)"
-            className="w-full rounded-full border border-outline bg-surface-container-lowest pl-9 pr-gutter-md py-2 font-body text-[16px] sm:text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+            className="w-full rounded-full border border-outline bg-surface-container pl-9 pr-gutter-md py-2 font-body text-[16px] sm:text-body-sm text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
           />
 
           {showDropdown && (suggestions.length > 0 || autocompleteLoading) && (
             <ul
               role="listbox"
-              className="absolute z-20 left-0 right-0 mt-1 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-md max-h-56 overflow-y-auto"
+              className="absolute z-20 left-0 right-0 bottom-[calc(100%+6px)] bg-surface-container-lowest border border-border-avatar rounded-xl overflow-hidden shadow-2xl max-h-56 overflow-y-auto"
             >
               {autocompleteLoading && suggestions.length === 0 && (
                 <li className="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-variant flex items-center gap-2">
@@ -604,7 +614,7 @@ function DirectionsControls({
                     <button
                       type="button"
                       onClick={() => void handleSuggestionClick(suggestion)}
-                      className="w-full text-left px-gutter-md py-2.5 font-body text-body-sm text-on-surface hover:bg-surface-container-low flex items-start gap-2 cursor-pointer transition-colors"
+                      className="w-full text-left px-gutter-md py-2.5 font-body text-body-sm text-on-surface hover:bg-surface-container-high flex items-start gap-2 cursor-pointer transition-colors"
                     >
                       <MapPin
                         className="w-4 h-4 text-primary shrink-0 mt-0.5"
@@ -624,7 +634,7 @@ function DirectionsControls({
             type="button"
             disabled={geoLoading}
             onClick={handleUseMyLocation}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full border border-outline-variant bg-surface-container-low text-primary hover:border-primary font-label text-label-md transition-colors cursor-pointer whitespace-nowrap disabled:opacity-60"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full border border-border-avatar bg-surface-container text-primary hover:border-primary font-label text-label-md transition-colors cursor-pointer whitespace-nowrap disabled:opacity-60"
           >
             {geoLoading ? (
               <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
@@ -639,7 +649,7 @@ function DirectionsControls({
               type="button"
               onClick={handleReset}
               aria-label="Clear route"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-border-avatar bg-surface-container text-on-surface-variant hover:border-primary hover:text-primary transition-colors cursor-pointer shrink-0"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -651,7 +661,7 @@ function DirectionsControls({
       {(geoError || routeError) && (
         <div
           role="alert"
-          className="bg-error-container border border-error rounded-lg px-gutter-md py-2 flex items-center gap-gutter-xs text-on-error-container font-body text-body-sm"
+          className="bg-error-container border border-error rounded-xl px-gutter-md py-2 flex items-center gap-gutter-xs text-on-error-container font-body text-body-sm"
         >
           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{geoError || routeError}</span>
@@ -666,24 +676,24 @@ function DirectionsControls({
       )}
 
       {routeSummary && origin && !routeLoading && (
-        <div className="bg-surface-container-low border border-outline-variant rounded-lg px-gutter-md py-2.5 flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div className="bg-surface-container-low border border-outline-variant rounded-xl px-gutter-md py-2.5 flex flex-wrap items-center justify-between gap-gutter-sm">
           <div className="flex flex-wrap items-center gap-gutter-md">
             <div className="flex flex-col">
-              <span className="font-label text-label-sm text-on-surface-variant">Distance</span>
+              <span className="font-label text-label-sm text-muted">Distance</span>
               <span className="font-mono text-title-md text-primary tabular-nums">
                 {formatDistance(routeSummary.distanceMeters)}
               </span>
             </div>
             <span className="h-7 w-px bg-outline-variant" aria-hidden="true" />
             <div className="flex flex-col">
-              <span className="font-label text-label-sm text-on-surface-variant">Est. travel</span>
+              <span className="font-label text-label-sm text-muted">Est. travel</span>
               <span className="font-mono text-title-md text-on-surface tabular-nums">
                 {formatDuration(routeSummary.durationMillis)}
               </span>
             </div>
             <span className="hidden sm:inline h-7 w-px bg-outline-variant" aria-hidden="true" />
             <div className="hidden sm:flex flex-col min-w-0 max-w-xs">
-              <span className="font-label text-label-sm text-on-surface-variant">From</span>
+              <span className="font-label text-label-sm text-muted">From</span>
               <span className="font-body text-body-sm text-on-surface truncate">{origin.label}</span>
             </div>
           </div>
@@ -692,7 +702,7 @@ function DirectionsControls({
             href={externalDirectionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-primary text-on-primary hover:bg-primary-container font-label text-label-md transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label font-medium text-label-md transition-colors whitespace-nowrap"
           >
             <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Start navigation</span>
@@ -717,7 +727,7 @@ export function ClinicDirectionsMap({ compact = false }: ClinicDirectionsMapProp
 
   if (!apiKey) {
     return (
-      <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+      <div className="bg-surface-container-lowest border border-border-panel rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm">
         <div className="flex items-center gap-gutter-xs text-primary">
           <MapPin className="w-5 h-5 shrink-0" aria-hidden="true" />
           <h3 className="font-title text-title-md text-on-surface">
@@ -729,7 +739,7 @@ export function ClinicDirectionsMap({ compact = false }: ClinicDirectionsMapProp
           href={CLINIC_INFO.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-gutter-xs self-start px-gutter-md py-2 rounded-full bg-primary text-on-primary hover:bg-primary-container font-label text-label-md"
+          className="inline-flex items-center justify-center gap-gutter-xs self-start px-gutter-md py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label font-medium text-label-md transition-colors"
         >
           <Navigation className="w-4 h-4" aria-hidden="true" />
           <span>Open Google Maps</span>
@@ -739,80 +749,82 @@ export function ClinicDirectionsMap({ compact = false }: ClinicDirectionsMapProp
   }
 
   return (
-    <div className="flex flex-col gap-gutter-md">
-      <DirectionsControls
-        origin={origin}
-        onSelectOrigin={setOrigin}
-        onClearOrigin={() => {
-          setOrigin(null);
-          setRouteSummary(null);
-          setRouteError(null);
-        }}
-        travelMode={travelMode}
-        onChangeTravelMode={setTravelMode}
-        routeSummary={routeSummary}
-        routeLoading={routeLoading}
-        routeError={routeError}
-        clinicPlace={clinicPlace}
-      />
+    <APIProvider apiKey={apiKey} language="en" region="IN">
+      <div className="flex flex-col gap-gutter-md">
+        <DirectionsControls
+          origin={origin}
+          onSelectOrigin={setOrigin}
+          onClearOrigin={() => {
+            setOrigin(null);
+            setRouteSummary(null);
+            setRouteError(null);
+          }}
+          travelMode={travelMode}
+          onChangeTravelMode={setTravelMode}
+          routeSummary={routeSummary}
+          routeLoading={routeLoading}
+          routeError={routeError}
+          clinicPlace={clinicPlace}
+        />
 
-      {clinicError && (
+        {clinicError && (
+          <div
+            role="alert"
+            className="bg-error-container border border-error rounded-xl px-gutter-md py-2 flex items-center gap-gutter-xs text-on-error-container font-body text-body-sm"
+          >
+            <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{clinicError}</span>
+          </div>
+        )}
+
+        {/* Explicit sized container (CF2) so the map never collapses to 0x0 */}
         <div
-          role="alert"
-          className="bg-error-container border border-error rounded-lg px-gutter-md py-2 flex items-center gap-gutter-xs text-on-error-container font-body text-body-sm"
+          className={`w-full rounded-2xl overflow-hidden border border-border-panel bg-surface-container-lowest ${
+            compact ? 'h-[280px] sm:h-[340px] lg:h-[380px]' : 'h-[320px] sm:h-[420px] lg:h-[460px]'
+          }`}
         >
-          <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>{clinicError}</span>
-        </div>
-      )}
-
-      {/* Explicit sized container (CF2) so the map never collapses to 0x0 */}
-      <div
-        className={`w-full rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low ${
-          compact ? 'h-[280px] sm:h-[340px] lg:h-[380px]' : 'h-[320px] sm:h-[420px] lg:h-[460px]'
-        }`}
-      >
-        <GoogleMap
-          mapId="DEMO_MAP_ID"
-          defaultCenter={{ lat: 20.5937, lng: 78.9629 }}
-          defaultZoom={5}
-          gestureHandling="cooperative"
-          mapTypeControl={false}
-          streetViewControl={false}
-          internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
-        >
-          <ClinicLocationResolver
-            onResolved={(place) => {
-              setClinicPlace(place);
-              setClinicError(null);
-            }}
-            onError={setClinicError}
-          />
-
-          {clinicPlace && (
-            <ClinicMarkerWithInfoWindow
-              clinicPlace={clinicPlace}
-              infoOpen={infoOpen}
-              onToggleInfo={setInfoOpen}
+          <GoogleMap
+            mapId="DEMO_MAP_ID"
+            defaultCenter={{ lat: 20.5937, lng: 78.9629 }}
+            defaultZoom={5}
+            gestureHandling="cooperative"
+            mapTypeControl={false}
+            streetViewControl={false}
+            internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
+          >
+            <ClinicLocationResolver
+              onResolved={(place) => {
+                setClinicPlace(place);
+                setClinicError(null);
+              }}
+              onError={setClinicError}
             />
-          )}
 
-          {origin && (
-            <AdvancedMarker position={origin.location} title={origin.label}>
-              <Pin background="#A400B7" borderColor="#580063" glyphColor="#FFFFFF" scale={1} />
-            </AdvancedMarker>
-          )}
+            {clinicPlace && (
+              <ClinicMarkerWithInfoWindow
+                clinicPlace={clinicPlace}
+                infoOpen={infoOpen}
+                onToggleInfo={setInfoOpen}
+              />
+            )}
 
-          <ClinicRouteLayer
-            origin={origin?.location ?? null}
-            destination={clinicPlace?.location ?? null}
-            travelMode={travelMode}
-            onRouteSummary={setRouteSummary}
-            onLoadingChange={setRouteLoading}
-            onError={setRouteError}
-          />
-        </GoogleMap>
+            {origin && (
+              <AdvancedMarker position={origin.location} title={origin.label}>
+                <Pin background="#8C75D2" borderColor="#56419C" glyphColor="#FFFFFF" scale={1} />
+              </AdvancedMarker>
+            )}
+
+            <ClinicRouteLayer
+              origin={origin?.location ?? null}
+              destination={clinicPlace?.location ?? null}
+              travelMode={travelMode}
+              onRouteSummary={setRouteSummary}
+              onLoadingChange={setRouteLoading}
+              onError={setRouteError}
+            />
+          </GoogleMap>
+        </div>
       </div>
-    </div>
+    </APIProvider>
   );
 }

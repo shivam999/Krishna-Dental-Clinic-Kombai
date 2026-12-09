@@ -1,7 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { APIProvider } from '@vis.gl/react-google-maps';
-import { Footer } from './components/Footer';
-import { Header } from './components/Header';
+import { Suspense, useEffect, useRef, useState } from 'react';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import {
   INITIAL_SHOUTOUTS,
   type BookingRequest,
@@ -9,22 +7,27 @@ import {
   type ShoutOutCategory,
   type ShoutOutItem,
 } from './data/clinic';
-import { AwardsPage } from './pages/AwardsPage';
-import { BookingPage } from './pages/BookingPage';
-import { HomePage } from './pages/HomePage';
-import { ShoutOutPage } from './pages/ShoutOutPage';
-import { TreatmentsPage } from './pages/TreatmentsPage';
+import { getCachedSkin, loadSkin } from './skins/loader';
+import { createServerBooking, type CreateServerBookingResponse } from './utils/bookingsApi';
+import { installGlobalButtonPressEffect } from './utils/globalButtonPress';
 
 const SHOUTOUTS_STORAGE_KEY = 'krishna_dental_shoutouts_v2';
 const APPRECIATED_STORAGE_KEY = 'krishna_dental_shoutout_likes_v2';
+const LEGACY_BOOKINGS_STORAGE_KEY = 'krishna_dental_bookings_v1';
 
 function readInitialRoute(): PageRoute {
+  const pathname = window.location.pathname.replace(/\/+$/, '');
+  if (pathname === '/desk') {
+    return 'desk';
+  }
   const hash = window.location.hash.replace('#', '');
   if (
     hash === 'treatments' ||
     hash === 'awards' ||
+    hash === 'vision' ||
     hash === 'shoutout' ||
     hash === 'booking' ||
+    hash === 'desk' ||
     hash === 'home'
   ) {
     return hash;
@@ -33,41 +36,50 @@ function readInitialRoute(): PageRoute {
 }
 
 function readStoredShoutOuts(): ShoutOutItem[] {
-  try {
-    const raw = window.localStorage.getItem(SHOUTOUTS_STORAGE_KEY);
-    if (!raw) return INITIAL_SHOUTOUTS;
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return INITIAL_SHOUTOUTS;
-    return parsed.map((item: ShoutOutItem) => ({
-      ...item,
-      message: typeof item.message === 'string' ? item.message.replace(/Sarvan/g, 'Saravan') : item.message,
-    }));
-  } catch {
-    return INITIAL_SHOUTOUTS;
-  }
+  // Public testimonials are disabled until genuine, consented reviews can be
+  // stored and moderated by the clinic. Do not rehydrate legacy browser entries.
+  return INITIAL_SHOUTOUTS;
 }
 
-function readStoredAppreciatedIds(): string[] {
-  try {
-    const raw = window.localStorage.getItem(APPRECIATED_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
 
-export default function App() {
-  const mapsApiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+function AppContent() {
+  const { theme } = useTheme();
+  const [, setSkinTick] = useState(0);
+  const skin = getCachedSkin(theme);
   const [currentPage, setCurrentPage] = useState<PageRoute>(readInitialRoute);
   const [preselectedReason, setPreselectedReason] = useState<string | undefined>(undefined);
   const [bookingFormFocusTick, setBookingFormFocusTick] = useState(0);
   const [savedBookings, setSavedBookings] = useState<BookingRequest[]>([]);
   const [shoutouts, setShoutouts] = useState<ShoutOutItem[]>(readStoredShoutOuts);
-  const [appreciatedIds, setAppreciatedIds] = useState<string[]>(readStoredAppreciatedIds);
+  const [appreciatedIds, setAppreciatedIds] = useState<string[]>([]);
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
   const internalNavigationRef = useRef(false);
+
+  useEffect(() => {
+    if (skin) return;
+    let alive = true;
+    loadSkin(theme)
+      .then(() => {
+        if (alive) setSkinTick((n) => n + 1);
+      })
+      .catch(() => {
+        // The skin chunk could not be fetched (offline); the splash stays until a retry.
+      });
+    return () => {
+      alive = false;
+    };
+  }, [theme, skin]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.removeItem(LEGACY_BOOKINGS_STORAGE_KEY);
+      window.localStorage.removeItem(SHOUTOUTS_STORAGE_KEY);
+      window.localStorage.removeItem(APPRECIATED_STORAGE_KEY);
+    } catch {
+      // Ignore storage access restrictions
+    }
+    return installGlobalButtonPressEffect();
+  }, []);
 
   useEffect(() => {
     const handleQuotaExceeded = () => setMapsQuotaExceeded(true);
@@ -94,10 +106,20 @@ export default function App() {
       home: 'Krishna Dental Clinic — Chilakaluripet, Palnadu',
       treatments: 'Treatments & Services — Krishna Dental Clinic',
       awards: 'Awards & Certifications — Krishna Dental Clinic',
+      vision: 'Vision & Clinical Philosophy — Krishna Dental Clinic',
       shoutout: 'Patient ShoutOuts — Krishna Dental Clinic',
       booking: 'Book an Appointment — Krishna Dental Clinic',
+      desk: 'Clinic Desk Bookings — Krishna Dental Clinic',
     };
     document.title = titles[currentPage];
+
+    let robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.name = 'robots';
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.content = currentPage === 'desk' ? 'noindex,nofollow' : 'index,follow';
   }, [currentPage]);
 
   const handleNavigate = (
@@ -114,32 +136,37 @@ export default function App() {
     }
 
     setCurrentPage(page);
-    const nextHash = page === 'home' ? '' : `#${page}`;
-    if (window.location.hash !== nextHash) {
-      internalNavigationRef.current = true;
-      window.location.hash = nextHash;
+    if (page !== 'desk' && window.location.pathname.replace(/\/+$/, '') === '/desk') {
+      window.history.replaceState(null, '', page === 'home' ? '/' : `/#${page}`);
+    } else {
+      const nextHash = page === 'home' ? '' : `#${page}`;
+      if (window.location.hash !== nextHash) {
+        internalNavigationRef.current = true;
+        window.location.hash = nextHash;
+      }
     }
     if (!(page === 'booking' && options?.scrollToForm)) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
-  const handleSubmitBooking = (
+  const handleSubmitBooking = async (
     input: Omit<BookingRequest, 'id' | 'createdAt'>,
-  ): BookingRequest => {
-    const created: BookingRequest = {
-      ...input,
-      id: `kdc-${Date.now()}`,
-      createdAt: new Date().toISOString(),
-    };
-    const next = [created, ...savedBookings];
-    setSavedBookings(next);
-    return created;
+  ): Promise<CreateServerBookingResponse> => {
+    const result = await createServerBooking(input);
+    if (!result.ok) {
+      return result;
+    }
+
+    setSavedBookings((prev) => [
+      result.booking,
+      ...prev.filter((b) => b.id !== result.booking.id),
+    ]);
+    return result;
   };
 
-  const handleCancelBooking = (id: string) => {
-    const next = savedBookings.filter((b) => b.id !== id);
-    setSavedBookings(next);
+  const handleDismissSavedBooking = (id: string) => {
+    setSavedBookings((prev) => prev.filter((b) => b.id !== id));
   };
 
   const handleToggleAppreciate = (id: string) => {
@@ -154,12 +181,7 @@ export default function App() {
     );
     setAppreciatedIds(nextLiked);
     setShoutouts(nextShoutouts);
-    try {
-      window.localStorage.setItem(APPRECIATED_STORAGE_KEY, JSON.stringify(nextLiked));
-      window.localStorage.setItem(SHOUTOUTS_STORAGE_KEY, JSON.stringify(nextShoutouts));
-    } catch {
-      // Ignore storage quota issues
-    }
+    // Appreciation counts remain session-only until a moderated server workflow exists.
   };
 
   const handleAddShoutOut = (input: {
@@ -179,20 +201,28 @@ export default function App() {
       id: `so-${Date.now()}`,
       dateLabel: monthYear,
       appreciations: 1,
+      // Visitor-submitted entries are not clinic-verified.
+      verified: false,
     };
     const nextShoutouts = [created, ...shoutouts];
     const nextLiked = [...appreciatedIds, created.id];
     setShoutouts(nextShoutouts);
     setAppreciatedIds(nextLiked);
-    try {
-      window.localStorage.setItem(SHOUTOUTS_STORAGE_KEY, JSON.stringify(nextShoutouts));
-      window.localStorage.setItem(APPRECIATED_STORAGE_KEY, JSON.stringify(nextLiked));
-    } catch {
-      // Ignore storage quota issues
-    }
+    // Visitor submissions remain in this browser session only and are not
+    // published as clinic-verified testimonials.
   };
 
-  const appShell = (
+  if (!skin) {
+    return (
+      <div role="status" aria-live="polite" className="min-h-[100dvh] bg-surface text-on-surface-variant">
+        <span className="sr-only">Loading…</span>
+      </div>
+    );
+  }
+
+  const { Header, Footer, HomePage, AwardsPage, BookingPage, ClinicDeskPage, ShoutOutPage, TreatmentsPage, VisionPage } = skin;
+
+  return (
     <div className="min-h-screen min-h-[100dvh] flex flex-col bg-surface text-on-surface font-body overflow-x-clip">
       <a
         href="#main-content"
@@ -201,14 +231,14 @@ export default function App() {
         Skip to main content
       </a>
       {mapsQuotaExceeded && (
-        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+        <div className="bg-urgent-bg border-b border-urgent-border text-urgent-text px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>
             Google Maps Platform quota reached. If you are the app owner, visit{' '}
             <a
               href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline font-semibold text-amber-950 hover:text-amber-800"
+              className="underline font-semibold text-urgent-strong hover:opacity-80"
             >
               maps developer site
             </a>{' '}
@@ -225,41 +255,59 @@ export default function App() {
 
       <main id="main-content" tabIndex={-1} className="flex-1 page-transition" key={currentPage}>
         {currentPage === 'home' && (
-          <HomePage onNavigate={handleNavigate} onSubmitBooking={handleSubmitBooking} />
-        )}
-        {currentPage === 'treatments' && <TreatmentsPage onNavigate={handleNavigate} />}
-        {currentPage === 'awards' && <AwardsPage onNavigate={handleNavigate} />}
-        {currentPage === 'shoutout' && (
-          <ShoutOutPage
-            shoutouts={shoutouts}
-            appreciatedIds={appreciatedIds}
-            onToggleAppreciate={handleToggleAppreciate}
-            onAddShoutOut={handleAddShoutOut}
+          <HomePage
             onNavigate={handleNavigate}
-          />
-        )}
-        {currentPage === 'booking' && (
-          <BookingPage
-            initialReason={preselectedReason}
-            scrollToFormTrigger={bookingFormFocusTick}
             savedBookings={savedBookings}
             onSubmitBooking={handleSubmitBooking}
-            onCancelBooking={handleCancelBooking}
           />
+        )}
+        {currentPage !== 'home' && (
+          <Suspense
+            fallback={
+              <div
+                role="status"
+                aria-live="polite"
+                className="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl text-center font-body text-body-md text-on-surface-variant"
+              >
+                Loading page…
+              </div>
+            }
+          >
+            {currentPage === 'treatments' && <TreatmentsPage onNavigate={handleNavigate} />}
+            {currentPage === 'awards' && <AwardsPage onNavigate={handleNavigate} />}
+            {currentPage === 'vision' && <VisionPage onNavigate={handleNavigate} />}
+            {currentPage === 'shoutout' && (
+              <ShoutOutPage
+                shoutouts={shoutouts}
+                appreciatedIds={appreciatedIds}
+                onToggleAppreciate={handleToggleAppreciate}
+                onAddShoutOut={handleAddShoutOut}
+                onNavigate={handleNavigate}
+              />
+            )}
+            {currentPage === 'booking' && (
+              <BookingPage
+                initialReason={preselectedReason}
+                scrollToFormTrigger={bookingFormFocusTick}
+                savedBookings={savedBookings}
+                onSubmitBooking={handleSubmitBooking}
+                onDismissSavedBooking={handleDismissSavedBooking}
+              />
+            )}
+            {currentPage === 'desk' && <ClinicDeskPage />}
+          </Suspense>
         )}
       </main>
 
-      <Footer onNavigate={(page) => handleNavigate(page)} />
+      <Footer onNavigate={handleNavigate} />
     </div>
   );
+}
 
-  if (!mapsApiKey) {
-    return appShell;
-  }
-
+export default function App() {
   return (
-    <APIProvider apiKey={mapsApiKey} language="en" region="IN">
-      {appShell}
-    </APIProvider>
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }
